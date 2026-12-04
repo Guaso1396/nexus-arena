@@ -1,0 +1,117 @@
+/* =========================================================
+   base.css · Variables, reinicio, tipografía y utilidades
+   Se carga en TODAS las páginas.
+   ========================================================= */
+
+:root {
+  --bg: #07060d;
+  --bg-2: #0e0c1a;
+  --surface: rgba(20, 17, 38, 0.72);
+  --surface-solid: #141126;
+  --border: rgba(140, 120, 255, 0.18);
+  --text: #ece9ff;
+  --muted: #9a94c2;
+  --cyan: #00f0ff;
+  --pink: #ff2bd6;
+  --lime: #b6ff3b;
+  --violet: #7a5cff;
+  --gold: #ffc83d;
+  --danger: #ff4d6d;
+  --radius: 16px;
+  --header-h: 72px;
+  --font-display: 'Orbitron', system-ui, sans-serif;
+  --font-body: 'Rajdhani', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(122, 92, 255, 0.18), transparent 60%),
+    radial-gradient(900px 500px at -10% 35%, rgba(255, 43, 214, 0.10), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+body.loading, body.no-scroll { overflow: hidden; }
+
+/* El atributo hidden siempre oculta, aunque la clase defina display */
+[hidden] { display: none !important; }
+
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+main { position: relative; z-index: 2; animation: pageIn 0.5s ease both; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* Contenedores y secciones */
+.container { width: min(1240px, 100% - 2.5rem); margin-inline: auto; }
+.section { padding: 5rem 0 2rem; }
+.section-body { padding: 2.5rem 0 4rem; }
+.grid { display: grid; gap: 1.25rem; }
+
+/* Tipografía */
+.muted { color: var(--muted); }
+.small { font-size: 0.9rem; }
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 0.5rem;
+}
+.section-title, .page-title { font-family: var(--font-display); font-weight: 900; line-height: 1.15; }
+.section-title { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+.page-title {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  background: linear-gradient(90deg, var(--text), var(--cyan) 60%, var(--pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
+.link-arrow { text-decoration: none; font-weight: 700; color: var(--cyan); white-space: nowrap; transition: letter-spacing 0.25s; }
+.link-arrow:hover { letter-spacing: 0.05em; }
+.empty { text-align: center; color: var(--muted); padding: 2.5rem 1rem; }
+.result-info { color: var(--muted); font-size: 0.95rem; margin: 0.5rem 0 1.25rem; min-height: 1.5em; }
+
+/* Animación de aparición al hacer scroll */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* Fondo animado */
+#particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.5; }
+.scanlines {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px);
+}
+
+/* Modo retro (código Konami) */
+body.retro { --cyan: #39ff14; --pink: #ffea00; --violet: #ff6a00; --lime: #39ff14; }
+body.retro .scanlines { background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.35) 0 2px, transparent 2px 4px); }
+body.retro img { image-rendering: pixelated; }
+
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+  .section { padding-top: 3.5rem; }
+  .section-head { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}

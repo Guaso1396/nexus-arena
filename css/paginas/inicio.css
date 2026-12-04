@@ -1,0 +1,101 @@
+/* =========================================================
+   paginas/inicio.css · Portada (index.html)
+   ========================================================= */
+
+.hero {
+  position: relative; min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: center; padding: calc(var(--header-h) + 2rem) 0 5rem; overflow: hidden;
+}
+/* hero.jpg es opcional: si no existe se ve solo el degradado */
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(7, 6, 13, 0.35) 0%, rgba(7, 6, 13, 0.55) 55%, var(--bg) 100%),
+    linear-gradient(90deg, rgba(7, 6, 13, 0.88) 0%, rgba(7, 6, 13, 0.2) 75%),
+    url('../../img/hero.jpg') center / cover no-repeat,
+    radial-gradient(circle at 70% 35%, #4b23a0 0%, #1a0d3d 40%, var(--bg) 78%);
+  animation: heroZoom 22s ease-in-out infinite alternate;
+}
+@keyframes heroZoom { from { transform: scale(1); } to { transform: scale(1.08); } }
+
+.hero-grid {
+  position: absolute; left: -50%; right: -50%; bottom: 0; height: 45%;
+  background-image:
+    linear-gradient(rgba(255, 43, 214, 0.45) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.35) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(420px) rotateX(62deg); transform-origin: center bottom;
+  -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 90%);
+  mask-image: linear-gradient(to top, #000 10%, transparent 90%);
+  animation: gridMove 3s linear infinite; opacity: 0.5;
+}
+@keyframes gridMove { to { background-position: 0 64px, 0 0; } }
+
+.hero-content { position: relative; z-index: 2; }
+.glitch {
+  position: relative; max-width: 13ch; margin: 0.5rem 0 1rem;
+  font-family: var(--font-display); font-weight: 900; font-size: clamp(2.3rem, 7vw, 5.6rem); line-height: 1.02;
+  text-shadow: 0 0 24px rgba(0, 240, 255, 0.45);
+}
+.glitch::before, .glitch::after { content: attr(data-text); position: absolute; inset: 0; clip-path: inset(0 0 100% 0); }
+.glitch::before { color: var(--pink); animation: glitchA 3.2s infinite steps(1); }
+.glitch::after { color: var(--cyan); animation: glitchB 2.7s infinite steps(1); }
+@keyframes glitchA {
+  0%, 90%, 100% { transform: none; clip-path: inset(0 0 100% 0); }
+  91% { transform: translate(-5px, -2px); clip-path: inset(8% 0 58% 0); }
+  94% { transform: translate(5px, 2px); clip-path: inset(62% 0 8% 0); }
+  97% { transform: translate(-3px, 0); clip-path: inset(30% 0 40% 0); }
+}
+@keyframes glitchB {
+  0%, 88%, 100% { transform: none; clip-path: inset(0 0 100% 0); }
+  89% { transform: translate(5px, 1px); clip-path: inset(45% 0 30% 0); }
+  93% { transform: translate(-4px, -1px); clip-path: inset(12% 0 70% 0); }
+  96% { transform: translate(3px, 2px); clip-path: inset(70% 0 5% 0); }
+}
+.hero-sub { font-size: clamp(1.15rem, 2.4vw, 1.5rem); font-weight: 500; min-height: 2.2em; }
+.caret { color: var(--cyan); animation: blink 0.9s steps(1) infinite; margin-left: 2px; }
+@keyframes blink { 50% { opacity: 0; } }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 1rem; margin: 2rem 0 3rem; }
+
+.stats { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.stat {
+  flex: 0 1 170px; padding: 0.85rem 1.2rem;
+  border-left: 3px solid var(--c, var(--cyan));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c, var(--cyan)) 14%, transparent), transparent);
+}
+.stat strong { display: block; font-family: var(--font-display); font-size: 1.6rem; }
+.stat span { color: var(--muted); font-size: 0.92rem; }
+
+.scroll-hint {
+  position: absolute; left: 50%; bottom: 1.5rem; z-index: 2; width: 26px; height: 42px;
+  border: 2px solid rgba(255, 255, 255, 0.4); border-radius: 14px; transform: translateX(-50%);
+}
+.scroll-hint span {
+  position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px;
+  background: var(--cyan); animation: scrollDot 1.6s ease-in-out infinite;
+}
+@keyframes scrollDot { 0% { opacity: 0; transform: translateY(0); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
+
+/* Tarjetas de "Elige tu universo" */
+.universes { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; margin-bottom: 3rem; }
+.universe {
+  position: relative; display: flex; flex-direction: column; gap: 0.5rem;
+  padding: 1.75rem; border-radius: var(--radius); overflow: hidden; text-decoration: none;
+  border: 1px solid var(--border); background: var(--surface);
+  transition: border-color 0.3s, transform 0.3s;
+}
+.universe::before {
+  content: ''; position: absolute; right: -60px; top: -60px; width: 200px; height: 200px; border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 40%, transparent), transparent 70%);
+  transition: transform 0.5s;
+}
+.universe:hover { border-color: var(--accent); transform: translateY(-4px); }
+.universe:hover::before { transform: scale(1.6); }
+.universe-api { font-family: var(--font-display); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+.universe h3 { font-family: var(--font-display); font-size: 1.2rem; }
+.universe p { color: var(--muted); position: relative; flex: 1; }
+.universe-go { font-weight: 700; color: var(--accent); }
+
+@media (max-width: 640px) {
+  .stat { flex: 1 1 140px; }
+}

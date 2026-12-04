@@ -1,0 +1,113 @@
+/* =========================================================
+   tarjetas.css · Tarjeta base y variantes por API
+   (ofertas, Pokémon, agentes, campeones, héroes y listas)
+   ========================================================= */
+
+/* ---------- Tarjeta base ---------- */
+.card {
+  position: relative; display: flex; flex-direction: column; overflow: hidden; cursor: pointer;
+  border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface);
+  transition: transform 0.25s ease, border-color 0.25s, box-shadow 0.25s;
+}
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--card-accent, rgba(0, 240, 255, 0.55));
+  box-shadow: 0 18px 40px -18px var(--card-accent, rgba(0, 240, 255, 0.55));
+}
+.card-media { position: relative; overflow: hidden; background: #0b0a16; }
+.card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.card:hover .card-media img { transform: scale(1.06); }
+/* Si la imagen falla se muestra el nombre */
+.card-media.img-error img { display: none; }
+.card-media.img-error::before {
+  content: attr(data-label); position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; text-align: center;
+  font-family: var(--font-display); font-weight: 700; color: var(--muted);
+  background: radial-gradient(circle, #241d45, #0b0a16);
+}
+.card-body { padding: 0.9rem 1rem 1.05rem; display: flex; flex-direction: column; gap: 0.3rem; flex: 1; }
+.card-title { font-family: var(--font-display); font-size: 0.98rem; line-height: 1.25; }
+.card-sub { color: var(--muted); font-size: 0.95rem; line-height: 1.3; }
+.card-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: auto; padding-top: 0.4rem; flex-wrap: wrap; }
+
+/* Botón de favorito (corazón) */
+.fav-btn {
+  position: absolute; top: 0.6rem; right: 0.6rem; z-index: 3;
+  width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(7, 6, 13, 0.7); backdrop-filter: blur(4px);
+  transition: transform 0.2s, background 0.2s, border-color 0.2s;
+}
+.fav-btn svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 2; }
+.fav-btn:hover { transform: scale(1.12); border-color: var(--pink); }
+.fav-btn.on { background: var(--pink); border-color: var(--pink); }
+.fav-btn.on svg { fill: #fff; }
+.fav-btn.pop { animation: bump 0.35s ease; }
+
+/* ---------- Ofertas (CheapShark) ---------- */
+.deals-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.deal-card .card-media { aspect-ratio: 460 / 215; }
+.deal-card .card-media.thumb-only img { object-fit: contain; padding: 0.75rem; }
+.discount {
+  position: absolute; left: 0.6rem; top: 0.6rem; z-index: 2; padding: 0.15rem 0.55rem; border-radius: 8px;
+  background: var(--lime); color: #07060d; font-family: var(--font-display); font-weight: 900; font-size: 0.8rem;
+}
+.prices { display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+.price-from { color: var(--muted); font-size: 0.92rem; }
+.price-old { color: var(--muted); text-decoration: line-through; font-size: 0.92rem; }
+.price-new { font-family: var(--font-display); font-weight: 700; color: var(--lime); }
+.store-tag { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--muted); font-size: 0.88rem; }
+.store-tag img { width: 16px; height: 16px; }
+.meta-score {
+  display: inline-grid; place-items: center; min-width: 32px; height: 26px; padding: 0 0.3rem; border-radius: 6px;
+  font-weight: 700; font-size: 0.88rem; color: #07060d; background: #6c3;
+}
+.meta-score.mid { background: #fc3; }
+.meta-score.low { background: #f00; color: #fff; }
+
+/* ---------- Pokémon ---------- */
+.poke-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.poke-card .card-media { aspect-ratio: 1; background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.14), transparent 62%), #13112a; }
+.poke-card .card-media img { object-fit: contain; padding: 0.9rem; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5)); }
+.poke-num { font-family: var(--font-display); font-size: 0.8rem; color: var(--muted); }
+
+/* ---------- Agentes de Valorant ---------- */
+.agent-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.agent-card { --card-accent: #ff4655; }
+.agent-card .card-media { aspect-ratio: 3 / 4; background: var(--agent-bg, linear-gradient(160deg, #ff4655, #0f1923)); }
+.agent-card .agent-bg-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.35; mix-blend-mode: luminosity; }
+.agent-card .agent-portrait { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; transform: scale(1.35); transform-origin: 50% 15%; }
+.agent-card:hover .agent-portrait { transform: scale(1.45); }
+.role-line { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--muted); font-size: 0.95rem; }
+.role-line img { width: 16px; height: 16px; }
+
+/* ---------- Campeones de LoL ---------- */
+.champ-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+.champ-card { --card-accent: #c8aa6e; }
+.champ-card .card-media { aspect-ratio: 308 / 460; }
+.champ-card .card-media img { object-position: top; }
+.diff { display: flex; gap: 3px; }
+.diff i { width: 14px; height: 5px; border-radius: 2px; background: rgba(255, 255, 255, 0.12); }
+.diff i.on { background: #c8aa6e; }
+
+/* ---------- Héroes de Dota 2 ---------- */
+.hero-cards-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.dota-card { --card-accent: #e23b2e; }
+.dota-card .card-media { aspect-ratio: 16 / 9; }
+.attr-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 0.35rem; background: var(--attr); box-shadow: 0 0 8px var(--attr); }
+.winrate { font-family: var(--font-display); font-size: 0.85rem; }
+
+/* ---------- Elementos guardados en listas ---------- */
+.list-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); margin-top: 1rem; }
+.list-card .card-media { aspect-ratio: 16 / 10; }
+.list-card .card-media.contain img { object-fit: contain; padding: 0.6rem; }
+.remove-btn {
+  position: absolute; top: 0.6rem; right: 0.6rem; z-index: 3; width: 34px; height: 34px; border-radius: 50%; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(7, 6, 13, 0.75); font-size: 1.2rem; line-height: 1;
+  transition: background 0.2s, border-color 0.2s;
+}
+.remove-btn:hover { background: var(--danger); border-color: var(--danger); }
+.src-pill { position: absolute; left: 0.6rem; top: 0.6rem; z-index: 2; }
+
+@media (max-width: 640px) {
+  .poke-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .champ-grid, .agent-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+}

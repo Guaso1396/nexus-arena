@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS ARENA | Mi biblioteca</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/tarjetas.css">
+  <link rel="stylesheet" href="../css/modal.css">
+  <link rel="stylesheet" href="../css/paginas/biblioteca.css">
+</head>
+<body data-page="biblioteca" data-root="../">
+  <main id="main">
+    <section class="banner banner-biblioteca">
+      <div class="banner-bg"></div>
+      <div class="banner-inner">
+        <span class="eyebrow">Free Fire, Roblox, Fortnite… lo que juegues</span>
+        <h1 class="page-title">Mi biblioteca</h1>
+        <p>Registra tus juegos, las horas que llevas y cómo vas con cada uno. Puedes crear, editar, filtrar y eliminar.</p>
+      </div>
+    </section>
+
+    <div class="container section-body">
+      <div class="library-layout">
+
+        <!-- Formulario para crear o editar un juego -->
+        <form class="panel form library-form" id="formJuego" novalidate data-cy="form-juego">
+          <h3 id="tituloFormJuego" data-cy="titulo-form-juego">Agregar juego</h3>
+          <input type="hidden" name="idJuego" id="juegoId">
+
+          <div class="field" data-campo="nombre">
+            <label for="juegoNombre">Nombre del juego *</label>
+            <input class="input" id="juegoNombre" name="nombre" type="text" list="sugerenciasJuegos" placeholder="Ej: Free Fire" data-cy="juego-nombre">
+            <datalist id="sugerenciasJuegos">
+              <option value="Free Fire"><option value="Minecraft"><option value="Roblox"><option value="Fortnite">
+              <option value="Super Mario Bros. Wonder"><option value="Mario Kart 8 Deluxe"><option value="Among Us">
+              <option value="Clash Royale"><option value="Brawl Stars"><option value="Call of Duty: Mobile"><option value="EA Sports FC">
+            </datalist>
+            <small class="error" data-error="nombre" data-cy="error-juego-nombre"></small>
+          </div>
+
+          <div class="form-row">
+            <div class="field" data-campo="plataforma">
+              <label for="juegoPlataforma">Plataforma *</label>
+              <select class="select" id="juegoPlataforma" name="plataforma" data-cy="juego-plataforma">
+                <option value="">Elige</option>
+                <option value="pc">PC</option>
+                <option value="playstation">PlayStation</option>
+                <option value="xbox">Xbox</option>
+                <option value="switch">Nintendo Switch</option>
+                <option value="movil">Móvil</option>
+              </select>
+              <small class="error" data-error="plataforma" data-cy="error-juego-plataforma"></small>
+            </div>
+            <div class="field" data-campo="estado">
+              <label for="juegoEstado">Estado *</label>
+              <select class="select" id="juegoEstado" name="estado" data-cy="juego-estado">
+                <option value="">Elige</option>
+                <option value="jugando">Jugando</option>
+                <option value="completado">Completado</option>
+                <option value="pendiente">Pendiente</option>
+                <option value="abandonado">Abandonado</option>
+              </select>
+              <small class="error" data-error="estado" data-cy="error-juego-estado"></small>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field" data-campo="horas">
+              <label for="juegoHoras">Horas jugadas *</label>
+              <input class="input" id="juegoHoras" name="horas" type="text" inputmode="decimal" placeholder="Ej: 120.5" data-cy="juego-horas">
+              <small class="error" data-error="horas" data-cy="error-juego-horas"></small>
+            </div>
+            <div class="field" data-campo="fechaInicio">
+              <label for="juegoFecha">Empecé el *</label>
+              <input class="input" id="juegoFecha" name="fechaInicio" type="date" data-cy="juego-fecha">
+              <small class="error" data-error="fechaInicio" data-cy="error-juego-fecha"></small>
+            </div>
+          </div>
+
+          <fieldset class="field" data-campo="calificacion">
+            <legend>Calificación (opcional)</legend>
+            <div class="stars-input" role="radiogroup" aria-label="Calificación" data-cy="juego-estrellas">
+              <input type="radio" name="calificacion" id="jEstrella5" value="5" data-cy="juego-estrella-5"><label for="jEstrella5" title="5 estrellas">★</label>
+              <input type="radio" name="calificacion" id="jEstrella4" value="4" data-cy="juego-estrella-4"><label for="jEstrella4" title="4 estrellas">★</label>
+              <input type="radio" name="calificacion" id="jEstrella3" value="3" data-cy="juego-estrella-3"><label for="jEstrella3" title="3 estrellas">★</label>
+              <input type="radio" name="calificacion" id="jEstrella2" value="2" data-cy="juego-estrella-2"><label for="jEstrella2" title="2 estrellas">★</label>
+              <input type="radio" name="calificacion" id="jEstrella1" value="1" data-cy="juego-estrella-1"><label for="jEstrella1" title="1 estrella">★</label>
+            </div>
+            <small class="error" data-error="calificacion" data-cy="error-juego-calificacion"></small>
+          </fieldset>
+
+          <div class="field" data-campo="notas">
+            <label for="juegoNotas">Notas (opcional)</label>
+            <textarea class="textarea" id="juegoNotas" name="notas" rows="2" placeholder="Rango, personaje favorito, logros..." data-cy="juego-notas"></textarea>
+            <small class="counter" id="contadorNotas" data-cy="contador-notas">0/150</small>
+            <small class="error" data-error="notas" data-cy="error-juego-notas"></small>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="btnGuardarJuego" data-cy="btn-guardar-juego">Agregar</button>
+            <button type="button" class="btn btn-ghost" id="btnCancelarEdicion" data-cy="btn-cancelar-edicion" hidden>Cancelar</button>
+          </div>
+        </form>
+
+        <!-- Resumen + listado -->
+        <div>
+          <div class="library-summary" id="resumenBiblioteca" data-cy="resumen-biblioteca"></div>
+          <div class="toolbar">
+            <label class="search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input type="search" id="buscarEnBiblioteca" placeholder="Buscar en mi biblioteca..." aria-label="Buscar en mi biblioteca" data-cy="input-buscar-biblioteca">
+            </label>
+            <select id="ordenBiblioteca" class="select" aria-label="Ordenar" data-cy="select-orden-biblioteca">
+              <option value="reciente">Agregados recientemente</option>
+              <option value="nombre">Nombre (A-Z)</option>
+              <option value="horas">Más horas</option>
+              <option value="calificacion">Mejor calificados</option>
+            </select>
+          </div>
+          <div class="chips" id="filtroEstado" aria-label="Filtrar por estado" data-cy="chips-estado"></div>
+          <ul class="library-list" id="listaBiblioteca" data-cy="lista-biblioteca"></ul>
+          <p class="empty" id="bibliotecaVacia" data-cy="biblioteca-vacia" hidden>Aún no tienes juegos. Agrega el primero con el formulario.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/core/utils.js" defer></script>
+  <script src="../js/core/validaciones.js" defer></script>
+  <script src="../js/core/api.js" defer></script>
+  <script src="../js/core/almacenamiento.js" defer></script>
+  <script src="../js/core/modal.js" defer></script>
+  <script src="../js/core/layout.js" defer></script>
+  <script src="../js/apis/cheapshark.js" defer></script>
+  <script src="../js/apis/pokeapi.js" defer></script>
+  <script src="../js/apis/valorant.js" defer></script>
+  <script src="../js/apis/nintendo.js" defer></script>
+  <script src="../js/apis/minecraft.js" defer></script>
+  <script src="../js/paginas/biblioteca.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

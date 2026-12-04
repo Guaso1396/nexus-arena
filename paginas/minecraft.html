@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS ARENA | Minecraft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/tarjetas.css">
+  <link rel="stylesheet" href="../css/modal.css">
+  <link rel="stylesheet" href="../css/paginas/minecraft.css">
+</head>
+<body data-page="minecraft" data-root="../">
+  <main id="main">
+    <section class="banner banner-minecraft">
+      <div class="banner-bg"></div>
+      <div class="banner-inner">
+        <span class="eyebrow">mcsrvstat.us · mc-heads.net</span>
+        <h1 class="page-title">Minecraft</h1>
+        <p>Revisa si un servidor está en línea, cuántos jugadores tiene y mira la skin de cualquier jugador de Java Edition.</p>
+      </div>
+    </section>
+
+    <div class="container section-body">
+      <div class="mc-layout">
+
+        <!-- Herramienta 1: estado de servidor -->
+        <section class="panel">
+          <h2 class="mc-section-title">Estado de un servidor</h2>
+          <form class="form" id="formServidor" novalidate data-cy="form-servidor">
+            <div class="field" data-campo="direccion">
+              <label for="direccionServidor">Dirección del servidor *</label>
+              <input class="input" id="direccionServidor" name="direccion" type="text" placeholder="Ej: mc.hypixel.net o 192.168.1.10:25565" autocomplete="off" data-cy="input-servidor">
+              <small class="hint">Dominio o IP, con puerto opcional (1 a 65535).</small>
+              <small class="error" data-error="direccion" data-cy="error-servidor"></small>
+            </div>
+            <fieldset class="field" data-campo="edicion">
+              <legend>Edición</legend>
+              <div class="options">
+                <label class="option"><input type="radio" name="edicion" value="java" checked data-cy="edicion-java"><span>Java</span></label>
+                <label class="option"><input type="radio" name="edicion" value="bedrock" data-cy="edicion-bedrock"><span>Bedrock</span></label>
+              </div>
+            </fieldset>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" data-cy="btn-consultar-servidor">Consultar</button>
+            </div>
+            <div class="quick-servers" id="servidoresRapidos" data-cy="servidores-rapidos"></div>
+          </form>
+          <div class="mc-result" id="resultadoServidor" data-cy="resultado-servidor"></div>
+
+          <h3 class="mc-section-title" style="margin-top:1.5rem">Mis servidores guardados <span class="badge-inline" id="contadorServidores" data-cy="contador-servidores">0</span></h3>
+          <ul class="saved-servers" id="servidoresGuardados" data-cy="servidores-guardados"></ul>
+        </section>
+
+        <!-- Herramienta 2: skin de jugador -->
+        <section class="panel">
+          <h2 class="mc-section-title">Skin de un jugador</h2>
+          <form class="form" id="formSkin" novalidate data-cy="form-skin">
+            <div class="field" data-campo="usuario">
+              <label for="usuarioMinecraft">Nombre de usuario (Java) *</label>
+              <div class="inline-row">
+                <input class="input" id="usuarioMinecraft" name="usuario" type="text" placeholder="Ej: Notch" autocomplete="off" data-cy="input-usuario-mc">
+                <button type="submit" class="btn-mini" data-cy="btn-ver-skin">Ver skin</button>
+              </div>
+              <small class="hint">3 a 16 caracteres: letras, números o guion bajo.</small>
+              <small class="error" data-error="usuario" data-cy="error-usuario-mc"></small>
+            </div>
+          </form>
+          <div class="mc-result" id="resultadoSkin" data-cy="resultado-skin"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/core/utils.js" defer></script>
+  <script src="../js/core/validaciones.js" defer></script>
+  <script src="../js/core/api.js" defer></script>
+  <script src="../js/core/almacenamiento.js" defer></script>
+  <script src="../js/core/modal.js" defer></script>
+  <script src="../js/core/layout.js" defer></script>
+  <script src="../js/apis/cheapshark.js" defer></script>
+  <script src="../js/apis/pokeapi.js" defer></script>
+  <script src="../js/apis/valorant.js" defer></script>
+  <script src="../js/apis/nintendo.js" defer></script>
+  <script src="../js/apis/minecraft.js" defer></script>
+  <script src="../js/paginas/minecraft.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
