@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS ARENA | Ofertas de juegos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/tarjetas.css">
+  <link rel="stylesheet" href="../css/modal.css">
+  <link rel="stylesheet" href="../css/paginas/ofertas.css">
+</head>
+<body data-page="ofertas" data-root="../">
+  <main id="main">
+    <section class="banner banner-ofertas">
+      <div class="banner-bg"></div>
+      <div class="banner-inner">
+        <span class="eyebrow">CheapShark API · Precios en USD</span>
+        <h1 class="page-title">Ofertas de juegos</h1>
+        <p>Listas en vivo de juegos de PC en oferta. Busca cualquier juego, compara tiendas y crea alertas de precio.</p>
+      </div>
+    </section>
+
+    <div class="container section-body">
+      <!-- Alertas guardadas por el usuario -->
+      <section class="panel alerts-panel" data-cy="panel-alertas">
+        <div class="alerts-head">
+          <h3>Mis alertas de precio <span class="badge-inline" id="contadorAlertas" data-cy="contador-alertas">0</span></h3>
+          <button class="btn-mini" type="button" id="revisarAlertas" data-cy="btn-revisar-alertas">Revisar precios ahora</button>
+        </div>
+        <ul class="alerts-list" id="listaAlertas" data-cy="lista-alertas"></ul>
+      </section>
+
+      <!-- Buscador y filtros -->
+      <div class="toolbar">
+        <form class="search" id="formBuscarJuego" role="search" data-cy="form-buscar-juego">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="buscarJuego" placeholder="Busca cualquier juego: Elden Ring, GTA V, Hollow Knight..." aria-label="Buscar juego" data-cy="input-buscar-juego">
+          <button type="submit" class="btn-mini" data-cy="btn-buscar-juego">Buscar</button>
+        </form>
+        <select id="filtroTienda" class="select" aria-label="Filtrar por tienda" data-cy="select-tienda">
+          <option value="">Todas las tiendas</option>
+        </select>
+      </div>
+      <div class="tabs" role="tablist" id="pestanasOfertas" data-cy="pestanas-ofertas"></div>
+      <p class="result-info" id="infoOfertas" data-cy="info-resultados"></p>
+      <div class="grid deals-grid" id="gridOfertas" data-cy="grid-ofertas"></div>
+      <div class="load-more-wrap"><button class="btn btn-ghost" id="cargarMasOfertas" data-cy="btn-cargar-mas" hidden>Cargar más</button></div>
+    </div>
+  </main>
+
+  <script src="../js/core/utils.js" defer></script>
+  <script src="../js/core/validaciones.js" defer></script>
+  <script src="../js/core/api.js" defer></script>
+  <script src="../js/core/almacenamiento.js" defer></script>
+  <script src="../js/core/modal.js" defer></script>
+  <script src="../js/core/layout.js" defer></script>
+  <script src="../js/apis/cheapshark.js" defer></script>
+  <script src="../js/apis/pokeapi.js" defer></script>
+  <script src="../js/apis/valorant.js" defer></script>
+  <script src="../js/apis/nintendo.js" defer></script>
+  <script src="../js/apis/minecraft.js" defer></script>
+  <script src="../js/paginas/ofertas.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "nexus-arena",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "runner": "cypress open"
+  },
+  "keywords": [
+    "cypress",
+    "testing",
+    "automation"
+  ],
+  "author": "Kevin",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "cypress": "^16.5.1"
+  }
+}

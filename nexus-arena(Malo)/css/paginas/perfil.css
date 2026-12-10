@@ -1,0 +1,38 @@
+/* =========================================================
+   paginas/perfil.css · Estilos exclusivos de la página Perfil
+   ========================================================= */
+
+/* Imagen del banner (opcional: si no existe queda el degradado) */
+.banner-perfil .banner-bg {
+  background-image: url('../../img/banner-perfil.jpg'), radial-gradient(circle at 80% 20%, #7a5cff, #1f1450 45%, var(--bg) 85%);
+}
+
+/* Formulario + vista previa de la tarjeta de jugador */
+.profile-layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.5rem; align-items: start; }
+.profile-preview { position: sticky; top: calc(var(--header-h) + 1rem); }
+.player-card {
+  position: relative; overflow: hidden; padding: 2rem 1.5rem; text-align: center;
+  border-radius: 20px; border: 1px solid rgba(0, 240, 255, 0.35);
+  background:
+    linear-gradient(180deg, rgba(7, 6, 13, 0.2), rgba(7, 6, 13, 0.9)),
+    url('../../img/tarjeta-jugador.jpg') center / cover no-repeat,
+    radial-gradient(circle at 50% 0%, #3b2a8a, #0e0c1a 70%);
+}
+.player-avatar {
+  width: 96px; height: 96px; margin: 0 auto 1rem; border-radius: 50%;
+  display: grid; place-items: center; font-family: var(--font-display); font-weight: 900; font-size: 2rem; color: #07060d;
+  background: linear-gradient(135deg, var(--cyan), var(--pink)); box-shadow: 0 0 30px rgba(0, 240, 255, 0.5);
+}
+.player-tag { font-family: var(--font-display); font-size: 1.4rem; }
+.player-name { color: var(--muted); margin-bottom: 1rem; }
+.player-card .detail-tags { justify-content: center; margin-bottom: 1rem; }
+.player-card .facts { text-align: left; margin-bottom: 1rem; }
+.player-bio { color: var(--muted); font-style: italic; margin-bottom: 1.25rem; }
+.player-empty { color: var(--muted); }
+.player-card .form-actions { justify-content: center; }
+.saved-at { display: block; margin-top: 1rem; color: var(--muted); font-size: 0.85rem; }
+
+@media (max-width: 960px) {
+  .profile-layout { grid-template-columns: 1fr; }
+  .profile-preview { position: static; }
+}

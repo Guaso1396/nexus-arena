@@ -1,0 +1,8 @@
+/* =========================================================
+   paginas/valorant.css · Estilos exclusivos de la página Valorant
+   ========================================================= */
+
+/* Imagen del banner (opcional: si no existe queda el degradado) */
+.banner-valorant .banner-bg {
+  background-image: url('../../img/banner-valorant.jpg'), radial-gradient(circle at 80% 20%, #ff4655, #3a1020 45%, var(--bg) 85%);
+}

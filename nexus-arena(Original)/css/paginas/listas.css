@@ -1,0 +1,36 @@
+/* =========================================================
+   paginas/listas.css · Estilos exclusivos de la página Mis listas
+   ========================================================= */
+
+/* Imagen del banner (opcional: si no existe queda el degradado) */
+.banner-listas .banner-bg {
+  background-image: url('../../img/banner-listas.jpg'), radial-gradient(circle at 80% 20%, #5b8a00, #1a2a10 45%, var(--bg) 85%);
+}
+
+/* Distribución: menú de listas a la izquierda, contenido a la derecha */
+.lists-layout { display: grid; grid-template-columns: 290px 1fr; gap: 1.5rem; align-items: start; }
+.lists-side { position: sticky; top: calc(var(--header-h) + 1rem); display: grid; gap: 1.25rem; }
+.lists-side h3 { margin-bottom: 0.5rem; }
+.lists-nav { list-style: none; display: grid; gap: 0.35rem; }
+.lists-nav button {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+  padding: 0.65rem 0.85rem; border-radius: 10px; border: 1px solid transparent; background: none;
+  color: var(--muted); font-weight: 700; cursor: pointer; text-align: left; transition: all 0.2s;
+}
+.lists-nav button:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
+.lists-nav button.active { color: var(--text); border-color: rgba(0, 240, 255, 0.45); background: rgba(0, 240, 255, 0.08); }
+.lists-nav .count { font-family: var(--font-display); font-size: 0.8rem; color: var(--cyan); }
+.new-list { display: grid; gap: 0.5rem; }
+.new-list-row { display: flex; gap: 0.5rem; }
+.new-list .input { height: 42px; }
+.import-label { cursor: pointer; text-align: center; }
+.import-label input { display: none; }
+.lists-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.lists-head h3 { font-family: var(--font-display); font-size: 1.4rem; }
+.list-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.list-stars { position: absolute; left: 0.6rem; bottom: 0.5rem; z-index: 2; color: var(--gold); text-shadow: 0 1px 4px #000; }
+
+@media (max-width: 860px) {
+  .lists-layout { grid-template-columns: 1fr; }
+  .lists-side { position: static; }
+}

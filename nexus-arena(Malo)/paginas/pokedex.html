@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS ARENA | Pokédex</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/tarjetas.css">
+  <link rel="stylesheet" href="../css/modal.css">
+  <link rel="stylesheet" href="../css/paginas/pokedex.css">
+</head>
+<body data-page="pokedex" data-root="../">
+  <main id="main">
+    <section class="banner banner-pokedex">
+      <div class="banner-bg"></div>
+      <div class="banner-inner">
+        <span class="eyebrow">PokéAPI</span>
+        <h1 class="page-title">Pokédex</h1>
+        <p>Elige una generación, filtra por tipo y abre cualquier Pokémon para ver sus estadísticas.</p>
+      </div>
+    </section>
+
+    <div class="container section-body">
+      <div class="toolbar">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="buscarPokemon" placeholder="Nombre o número..." aria-label="Buscar Pokémon" data-cy="input-buscar-pokemon">
+        </label>
+        <select id="filtroGeneracion" class="select" aria-label="Generación" data-cy="select-generacion"></select>
+      </div>
+      <div class="chips type-chips" id="filtroTipos" aria-label="Filtrar por tipo" data-cy="chips-tipos"></div>
+      <p class="result-info" id="infoPokedex" data-cy="info-resultados"></p>
+      <div class="grid poke-grid" id="gridPokedex" data-cy="grid-pokedex"></div>
+    </div>
+  </main>
+
+  <script src="../js/core/utils.js" defer></script>
+  <script src="../js/core/validaciones.js" defer></script>
+  <script src="../js/core/api.js" defer></script>
+  <script src="../js/core/almacenamiento.js" defer></script>
+  <script src="../js/core/modal.js" defer></script>
+  <script src="../js/core/layout.js" defer></script>
+  <script src="../js/apis/cheapshark.js" defer></script>
+  <script src="../js/apis/pokeapi.js" defer></script>
+  <script src="../js/apis/valorant.js" defer></script>
+  <script src="../js/apis/nintendo.js" defer></script>
+  <script src="../js/apis/minecraft.js" defer></script>
+  <script src="../js/paginas/pokedex.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

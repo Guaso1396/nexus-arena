@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS ARENA | Mario y Nintendo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/tarjetas.css">
+  <link rel="stylesheet" href="../css/modal.css">
+  <link rel="stylesheet" href="../css/paginas/nintendo.css">
+</head>
+<body data-page="nintendo" data-root="../">
+  <main id="main">
+    <section class="banner banner-nintendo">
+      <div class="banner-bg"></div>
+      <div class="banner-inner">
+        <span class="eyebrow">AmiiboAPI · Figuras oficiales de Nintendo</span>
+        <h1 class="page-title">Mario y Nintendo</h1>
+        <p>Personajes de Super Mario, Zelda, Kirby, Animal Crossing, Smash Bros. y más, con sus figuras amiibo y fechas de lanzamiento.</p>
+      </div>
+    </section>
+
+    <div class="container section-body">
+      <div class="toolbar">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="buscarAmiibo" placeholder="Buscar personaje: Mario, Luigi, Peach, Link..." aria-label="Buscar personaje" data-cy="input-buscar-amiibo">
+        </label>
+        <select id="ordenAmiibo" class="select" aria-label="Ordenar" data-cy="select-orden">
+          <option value="nombre">Nombre (A-Z)</option>
+          <option value="reciente">Lanzamiento más reciente</option>
+          <option value="antiguo">Lanzamiento más antiguo</option>
+        </select>
+      </div>
+      <div class="chips" id="filtroSeries" aria-label="Filtrar por saga" data-cy="chips-series"></div>
+      <p class="result-info" id="infoNintendo" data-cy="info-resultados"></p>
+      <div class="grid amiibo-grid" id="gridNintendo" data-cy="grid-nintendo"></div>
+      <div class="load-more-wrap"><button class="btn btn-ghost" id="cargarMasAmiibo" data-cy="btn-cargar-mas" hidden>Ver más</button></div>
+    </div>
+  </main>
+
+  <script src="../js/core/utils.js" defer></script>
+  <script src="../js/core/validaciones.js" defer></script>
+  <script src="../js/core/api.js" defer></script>
+  <script src="../js/core/almacenamiento.js" defer></script>
+  <script src="../js/core/modal.js" defer></script>
+  <script src="../js/core/layout.js" defer></script>
+  <script src="../js/apis/cheapshark.js" defer></script>
+  <script src="../js/apis/pokeapi.js" defer></script>
+  <script src="../js/apis/valorant.js" defer></script>
+  <script src="../js/apis/nintendo.js" defer></script>
+  <script src="../js/apis/minecraft.js" defer></script>
+  <script src="../js/paginas/nintendo.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

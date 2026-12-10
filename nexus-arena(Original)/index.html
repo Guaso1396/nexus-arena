@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS ARENA | Portal Gamer</title>
+  <meta name="description" content="Portal gamer con datos en vivo: Mario y Nintendo, Minecraft, Pokédex, Valorant, ofertas de PC, biblioteca, listas y perfil.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Estilos comunes -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/tarjetas.css">
+  <link rel="stylesheet" href="css/modal.css">
+  <!-- Estilos de esta página -->
+  <link rel="stylesheet" href="css/paginas/inicio.css">
+</head>
+<!-- data-page: qué página es · data-root: ruta hasta la carpeta principal -->
+<body class="loading" data-page="inicio" data-root="./">
+
+  <!-- Pantalla de carga (solo en la portada) -->
+  <div id="loader" class="loader" aria-hidden="true" data-cy="pantalla-carga">
+    <div class="loader-logo">NEXUS<span>ARENA</span></div>
+    <div class="loader-bar"><span id="loaderFill"></span></div>
+    <p class="loader-text" id="loaderText">Conectando APIs... 0%</p>
+  </div>
+
+  <main id="main">
+    <!-- Portada -->
+    <section class="hero" data-cy="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <span class="eyebrow" id="saludo" data-cy="saludo">Datos en vivo · 6 APIs conectadas</span>
+        <h1 class="glitch" data-text="TODO TU MUNDO GAMER">TODO TU MUNDO GAMER</h1>
+        <p class="hero-sub"><span id="typewriter"></span><span class="caret" aria-hidden="true">|</span></p>
+        <div class="hero-cta">
+          <a href="paginas/ofertas.html" class="btn btn-primary" data-cy="cta-ofertas">Ver ofertas</a>
+          <a href="paginas/perfil.html" class="btn btn-ghost" data-cy="cta-perfil">Crear mi perfil</a>
+        </div>
+        <div class="stats" data-cy="estadisticas">
+          <div class="stat" style="--c:#e60012"><strong data-stat="amiibo" data-cy="stat-amiibo">—</strong><span>Figuras de Nintendo</span></div>
+          <div class="stat" style="--c:#ffcb05"><strong data-stat="pokemon" data-cy="stat-pokemon">—</strong><span>Pokémon</span></div>
+          <div class="stat" style="--c:#ff4655"><strong data-stat="valorant" data-cy="stat-valorant">—</strong><span>Agentes de Valorant</span></div>
+          <div class="stat" style="--c:#00f0ff"><strong data-stat="tiendas" data-cy="stat-tiendas">—</strong><span>Tiendas de PC</span></div>
+          <div class="stat" style="--c:#ff7a00"><strong data-stat="biblioteca" data-cy="stat-biblioteca">—</strong><span>Juegos en tu biblioteca</span></div>
+        </div>
+      </div>
+      </div>
+      <a href="#destacados" class="scroll-hint" aria-label="Bajar a destacados" data-scroll><span></span></a>
+    </section>
+
+    <!-- Ofertas destacadas (CheapShark) -->
+    <section class="container section" id="destacados">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">CheapShark · AAA en oferta</span>
+          <h2 class="section-title">Ofertas destacadas ahora</h2>
+        </div>
+        <a href="paginas/ofertas.html" class="link-arrow">Ver todas <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="grid deals-grid" id="ofertasDestacadas" data-cy="ofertas-destacadas"></div>
+    </section>
+
+    <!-- Accesos a cada sección -->
+    <section class="container section">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Explora</span>
+          <h2 class="section-title">Elige tu universo</h2>
+        </div>
+      </div>
+      <div class="universes" data-cy="universos">
+        <a href="paginas/nintendo.html" class="universe reveal" style="--accent:#e60012" data-cy="universo-nintendo">
+          <span class="universe-api">AmiiboAPI</span>
+          <h3>Mario y Nintendo</h3>
+          <p>Mario, Luigi, Peach, Bowser, Link, Kirby y cientos de personajes con sus figuras amiibo.</p>
+          <span class="universe-go">Abrir →</span>
+        </a>
+        <a href="paginas/minecraft.html" class="universe reveal" style="--accent:#3c8527" data-cy="universo-minecraft">
+          <span class="universe-api">mcsrvstat · mc-heads</span>
+          <h3>Minecraft</h3>
+          <p>Revisa si un servidor está en línea, guarda tus favoritos y mira la skin de cualquier jugador.</p>
+          <span class="universe-go">Abrir →</span>
+        </a>
+        <a href="paginas/biblioteca.html" class="universe reveal" style="--accent:#ff7a00" data-cy="universo-biblioteca">
+          <span class="universe-api">Tu navegador</span>
+          <h3>Mi biblioteca</h3>
+          <p>Registra Free Fire, Roblox, Fortnite o lo que juegues: horas, estado y calificación.</p>
+          <span class="universe-go">Abrir →</span>
+        </a>
+        <a href="paginas/pokedex.html" class="universe reveal" style="--accent:#ffcb05" data-cy="universo-pokedex">
+          <span class="universe-api">PokéAPI</span>
+          <h3>Pokédex</h3>
+          <p>Todas las generaciones, filtro por tipo, estadísticas y su grito.</p>
+          <span class="universe-go">Abrir →</span>
+        </a>
+        <a href="paginas/ofertas.html" class="universe reveal" style="--accent:#00f0ff" data-cy="universo-ofertas">
+          <span class="universe-api">CheapShark API</span>
+          <h3>Ofertas de PC</h3>
+          <p>Precios en vivo de varias tiendas, comparador y alertas de precio.</p>
+          <span class="universe-go">Abrir →</span>
+        </a>
+        <a href="paginas/valorant.html" class="universe reveal" style="--accent:#ff4655" data-cy="universo-valorant">
+          <span class="universe-api">Valorant-API</span>
+          <h3>Agentes de Valorant</h3>
+          <p>Cada agente con su rol y habilidades en español.</p>
+          <span class="universe-go">Abrir →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Scripts: primero el núcleo, luego las APIs, la página y al final main.js -->
+  <script src="js/core/utils.js" defer></script>
+  <script src="js/core/validaciones.js" defer></script>
+  <script src="js/core/api.js" defer></script>
+  <script src="js/core/almacenamiento.js" defer></script>
+  <script src="js/core/modal.js" defer></script>
+  <script src="js/core/layout.js" defer></script>
+  <script src="js/apis/cheapshark.js" defer></script>
+  <script src="js/apis/pokeapi.js" defer></script>
+  <script src="js/apis/valorant.js" defer></script>
+  <script src="js/apis/nintendo.js" defer></script>
+  <script src="js/apis/minecraft.js" defer></script>
+  <script src="js/paginas/inicio.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+/* =========================================================
+   modal.css · Ventana emergente de detalle (todas las APIs)
+   ========================================================= */
+
+.modal { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 1rem; }
+.modal[hidden] { display: none; }
+.modal-backdrop { position: absolute; inset: 0; background: rgba(3, 2, 8, 0.78); backdrop-filter: blur(6px); opacity: 0; transition: opacity 0.25s; }
+.modal-panel {
+  position: relative; width: min(980px, 100%); max-height: calc(100vh - 2rem); overflow-y: auto;
+  border-radius: 20px; border: 1px solid color-mix(in srgb, var(--m-accent, var(--cyan)) 50%, transparent);
+  background: var(--bg-2); box-shadow: 0 30px 80px -20px color-mix(in srgb, var(--m-accent, var(--cyan)) 45%, transparent);
+  opacity: 0; transform: translateY(20px) scale(0.97); transition: opacity 0.25s, transform 0.25s;
+}
+.modal.open .modal-backdrop { opacity: 1; }
+.modal.open .modal-panel { opacity: 1; transform: none; }
+.modal-close {
+  position: absolute; top: 0.8rem; right: 0.8rem; z-index: 5; width: 40px; height: 40px; border-radius: 50%; cursor: pointer;
+  border: 1px solid var(--border); background: rgba(7, 6, 13, 0.85); font-size: 1.5rem; line-height: 1;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.modal-close:hover { border-color: var(--pink); transform: rotate(90deg); }
+
+/* ---------- Contenido del detalle ---------- */
+.detail { display: grid; grid-template-columns: 0.95fr 1.05fr; }
+.detail-media { position: relative; min-height: 360px; background: #0b0a16; overflow: hidden; }
+.detail-media > img { width: 100%; height: 100%; object-fit: cover; }
+.detail-media.contain > img { object-fit: contain; padding: 1.5rem; }
+.detail-media.img-error > img { display: none; }
+.detail-body { padding: 2rem; display: flex; flex-direction: column; gap: 0.85rem; }
+.detail-body h3 { font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 2rem); line-height: 1.15; padding-right: 2.5rem; }
+.detail-body p { color: var(--muted); }
+.detail-sub { color: var(--muted); font-size: 1.05rem; margin-top: -0.4rem; }
+.detail-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.detail-wide { grid-column: 1 / -1; padding: 0 2rem 1.5rem; }
+.detail-wide h4, .detail-body h4 {
+  font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--cyan); margin: 0.5rem 0 0.75rem;
+}
+.detail-loading { padding: 4rem 1rem; text-align: center; color: var(--muted); }
+
+/* Datos rápidos */
+.facts { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 0.5rem; }
+.facts li { padding: 0.55rem 0.8rem; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); font-weight: 600; }
+.facts li b { display: block; font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; }
+
+/* Barras de estadísticas */
+.bars { display: grid; gap: 0.45rem; }
+.bar-row { display: grid; grid-template-columns: 120px 42px 1fr; align-items: center; gap: 0.6rem; font-size: 0.95rem; }
+.bar-row span:first-child { color: var(--muted); }
+.bar-row b { font-family: var(--font-display); font-size: 0.85rem; text-align: right; }
+.bar { height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+.bar i {
+  display: block; height: 100%; width: var(--w); border-radius: inherit;
+  background: linear-gradient(90deg, var(--violet), var(--m-accent, var(--cyan)));
+  animation: growBar 0.9s ease both;
+}
+@keyframes growBar { from { width: 0; } }
+
+/* Habilidades */
+.abilities { display: grid; gap: 0.75rem; }
+.ability { display: grid; grid-template-columns: 52px 1fr; gap: 0.9rem; align-items: start; padding: 0.85rem; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+.ability img, .ability .ab-ph { width: 52px; height: 52px; border-radius: 10px; background: #0b0a16; object-fit: contain; }
+.ability strong { display: block; }
+.ability small { color: var(--cyan); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.75rem; }
+.ability p { color: var(--muted); font-size: 0.97rem; }
+
+/* Tabla comparativa de tiendas */
+.table-scroll { overflow-x: auto; }
+.store-table { width: 100%; border-collapse: collapse; }
+.store-table th, .store-table td { padding: 0.6rem 0.75rem; text-align: left; border-bottom: 1px solid rgba(140, 120, 255, 0.1); }
+.store-table th { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.store-table td img { width: 16px; height: 16px; display: inline-block; vertical-align: -3px; margin-right: 0.4rem; }
+.store-table tr.best td { color: var(--lime); font-weight: 700; }
+
+/* Botones "Guardar en lista" */
+.modal-lists { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 1.25rem 2rem 1.75rem; border-top: 1px solid var(--border); }
+.modal-lists > span { color: var(--muted); font-weight: 700; margin-right: 0.25rem; }
+.modal-lists:empty { display: none; }
+.list-toggle {
+  padding: 0.45rem 0.9rem; border-radius: 99px; cursor: pointer; font-weight: 700;
+  border: 1px solid var(--border); background: var(--surface); color: var(--muted); transition: all 0.2s;
+}
+.list-toggle:hover { color: var(--text); border-color: var(--cyan); }
+.list-toggle.on { color: #07060d; background: var(--lime); border-color: var(--lime); }
+
+@media (max-width: 860px) {
+  .detail { grid-template-columns: 1fr; }
+  .detail-media { min-height: 240px; max-height: 340px; }
+}
+@media (max-width: 640px) {
+  .detail-body { padding: 1.5rem; }
+  .detail-wide { padding: 0 1.5rem 1.25rem; }
+  .modal-lists { padding: 1rem 1.5rem 1.5rem; }
+  .bar-row { grid-template-columns: 95px 36px 1fr; }
+}
+
+/* Formularios dentro del modal: reseña y alerta de precio */
+.modal-review { padding: 0 2rem 1.75rem; }
+.modal-review:empty { display: none; }
+.review-form h4, .alert-form h4 {
+  font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cyan);
+}
+.alert-form { margin-top: 0.5rem; padding: 1rem; border-radius: 12px; border: 1px dashed rgba(182, 255, 59, 0.4); background: rgba(182, 255, 59, 0.04); }
+@media (max-width: 640px) { .modal-review { padding: 0 1.5rem 1.5rem; } }
+
+/* Las etiquetas del detalle no se estiran a todo el ancho */
+.detail-body > .pill, .detail-body > .role-line, .detail-body > .poke-num, .detail-body > .btn, .detail-body > .link-arrow { align-self: flex-start; }

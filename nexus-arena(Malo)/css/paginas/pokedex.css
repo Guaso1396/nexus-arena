@@ -1,0 +1,11 @@
+/* =========================================================
+   paginas/pokedex.css · Estilos exclusivos de la página Pokédex
+   ========================================================= */
+
+/* Imagen del banner (opcional: si no existe queda el degradado) */
+.banner-pokedex .banner-bg {
+  background-image: url('../../img/banner-pokedex.jpg'), radial-gradient(circle at 80% 20%, #c23b22, #3b1a5a 45%, var(--bg) 85%);
+}
+
+/* Los chips de tipo usan texto blanco al estar activos */
+.type-chips .chip.active { color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); }

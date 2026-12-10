@@ -1,0 +1,16 @@
+/* =========================================================
+   paginas/nintendo.css · Estilos exclusivos de la página Mario y Nintendo
+   ========================================================= */
+
+/* Imagen del banner (opcional: si no existe queda el degradado) */
+.banner-nintendo .banner-bg {
+  background-image: url('../../img/banner-nintendo.jpg'), radial-gradient(circle at 80% 20%, #e60012, #3a0a14 45%, var(--bg) 85%);
+}
+
+/* Tarjetas de figuras amiibo */
+.amiibo-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+.amiibo-card { --card-accent: #e60012; }
+.amiibo-card .card-media { aspect-ratio: 1; background: radial-gradient(circle at 50% 40%, rgba(230, 0, 18, 0.25), transparent 65%), #13112a; }
+.amiibo-card .card-media img { object-fit: contain; padding: 1rem; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5)); }
+.release-list { list-style: none; display: grid; gap: 0.35rem; }
+.release-list li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid rgba(140, 120, 255, 0.1); padding: 0.3rem 0; }

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS ARENA | Mis listas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/tarjetas.css">
+  <link rel="stylesheet" href="../css/modal.css">
+  <link rel="stylesheet" href="../css/paginas/listas.css">
+</head>
+<body data-page="listas" data-root="../">
+  <main id="main">
+    <section class="banner banner-listas">
+      <div class="banner-bg"></div>
+      <div class="banner-inner">
+        <span class="eyebrow">Guardado en tu navegador</span>
+        <h1 class="page-title">Mis listas</h1>
+        <p>Todo lo que guardes desde cualquier sección aparece aquí. Crea listas, califica, exporta e importa.</p>
+      </div>
+    </section>
+
+    <div class="container section-body">
+      <div class="lists-layout">
+        <aside class="panel lists-side">
+          <div>
+            <h3>Tus listas</h3>
+            <ul class="lists-nav" id="menuListas" data-cy="menu-listas"></ul>
+          </div>
+
+          <!-- Formulario: crear lista -->
+          <form class="new-list" id="formNuevaLista" novalidate data-cy="form-nueva-lista">
+            <div class="field" id="campoNombreLista">
+              <label for="nombreLista">Nueva lista</label>
+              <div class="new-list-row">
+                <input class="input" type="text" id="nombreLista" name="nombre" maxlength="40" placeholder="Ej: Juegos de terror" data-cy="input-nombre-lista">
+                <button type="submit" class="btn-mini" data-cy="btn-crear-lista">Crear</button>
+              </div>
+              <small class="hint">Entre 3 y 30 caracteres. Máximo 20 listas.</small>
+              <small class="error" id="errorNombreLista" data-cy="error-nombre-lista"></small>
+            </div>
+          </form>
+
+          <!-- Importar una lista desde archivo JSON -->
+          <label class="btn-mini import-label" data-cy="btn-importar">
+            Importar lista (.json)
+            <input type="file" id="importarLista" accept="application/json,.json" data-cy="input-importar">
+          </label>
+        </aside>
+
+        <div class="lists-main">
+          <div class="lists-head">
+            <h3 id="tituloLista" data-cy="titulo-lista">Favoritos</h3>
+            <div class="list-actions">
+              <button class="btn-mini" id="exportarLista" data-cy="btn-exportar">Exportar JSON</button>
+              <button class="btn-mini danger" id="vaciarLista" data-cy="btn-vaciar">Vaciar</button>
+              <button class="btn-mini danger" id="eliminarLista" data-cy="btn-eliminar-lista">Eliminar lista</button>
+            </div>
+          </div>
+          <div class="chips" id="filtroFuentes" aria-label="Filtrar por origen" data-cy="chips-fuentes"></div>
+          <div class="grid list-grid" id="gridLista" data-cy="grid-lista"></div>
+          <p class="empty" id="listaVacia" data-cy="lista-vacia" hidden>Esta lista está vacía. Pulsa el corazón o «Guardar en lista» en cualquier juego o personaje.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/core/utils.js" defer></script>
+  <script src="../js/core/validaciones.js" defer></script>
+  <script src="../js/core/api.js" defer></script>
+  <script src="../js/core/almacenamiento.js" defer></script>
+  <script src="../js/core/modal.js" defer></script>
+  <script src="../js/core/layout.js" defer></script>
+  <script src="../js/apis/cheapshark.js" defer></script>
+  <script src="../js/apis/pokeapi.js" defer></script>
+  <script src="../js/apis/valorant.js" defer></script>
+  <script src="../js/apis/nintendo.js" defer></script>
+  <script src="../js/apis/minecraft.js" defer></script>
+  <script src="../js/paginas/listas.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS ARENA | Mi perfil de jugador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/componentes.css">
+  <link rel="stylesheet" href="../css/tarjetas.css">
+  <link rel="stylesheet" href="../css/modal.css">
+  <link rel="stylesheet" href="../css/paginas/perfil.css">
+</head>
+<body data-page="perfil" data-root="../">
+  <main id="main">
+    <section class="banner banner-perfil">
+      <div class="banner-bg"></div>
+      <div class="banner-inner">
+        <span class="eyebrow">Registro de jugador</span>
+        <h1 class="page-title">Mi perfil</h1>
+        <p>Crea tu tarjeta de jugador. Se guarda en este navegador y puedes editarla o eliminarla cuando quieras.</p>
+      </div>
+    </section>
+
+    <div class="container section-body">
+      <div class="profile-layout">
+
+        <!-- Formulario de perfil (novalidate: la validación la hace JavaScript) -->
+        <form class="panel form" id="formPerfil" novalidate data-cy="form-perfil">
+          <h3 id="tituloFormPerfil">Crear perfil</h3>
+
+          <div class="form-row">
+            <div class="field" data-campo="nombre">
+              <label for="perfilNombre">Nombre completo *</label>
+              <input class="input" id="perfilNombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" data-cy="perfil-nombre">
+              <small class="error" data-error="nombre" data-cy="error-nombre"></small>
+            </div>
+            <div class="field" data-campo="gamertag">
+              <label for="perfilGamertag">Gamertag *</label>
+              <input class="input" id="perfilGamertag" name="gamertag" type="text" placeholder="Ej: Neon_Viper" data-cy="perfil-gamertag">
+              <small class="hint">3 a 16 caracteres: letras, números o guion bajo.</small>
+              <small class="error" data-error="gamertag" data-cy="error-gamertag"></small>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field" data-campo="correo">
+              <label for="perfilCorreo">Correo electrónico *</label>
+              <input class="input" id="perfilCorreo" name="correo" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" data-cy="perfil-correo">
+              <small class="error" data-error="correo" data-cy="error-correo"></small>
+            </div>
+            <div class="field" data-campo="edad">
+              <label for="perfilEdad">Edad *</label>
+              <input class="input" id="perfilEdad" name="edad" type="text" inputmode="numeric" placeholder="Entre 13 y 99" data-cy="perfil-edad">
+              <small class="error" data-error="edad" data-cy="error-edad"></small>
+            </div>
+          </div>
+
+          <div class="field" data-campo="plataforma">
+            <label for="perfilPlataforma">Plataforma principal *</label>
+            <select class="select" id="perfilPlataforma" name="plataforma" data-cy="perfil-plataforma">
+              <option value="">Selecciona una plataforma</option>
+              <option value="pc">PC</option>
+              <option value="playstation">PlayStation</option>
+              <option value="xbox">Xbox</option>
+              <option value="switch">Nintendo Switch</option>
+              <option value="movil">Móvil</option>
+            </select>
+            <small class="error" data-error="plataforma" data-cy="error-plataforma"></small>
+          </div>
+
+          <fieldset class="field" data-campo="generos">
+            <legend>Géneros favoritos * <span class="hint">(de 1 a 3)</span></legend>
+            <div class="options" data-cy="perfil-generos">
+              <label class="option"><input type="checkbox" name="generos" value="accion" data-cy="genero-accion"><span>Acción</span></label>
+              <label class="option"><input type="checkbox" name="generos" value="rpg" data-cy="genero-rpg"><span>RPG</span></label>
+              <label class="option"><input type="checkbox" name="generos" value="shooter" data-cy="genero-shooter"><span>Shooter</span></label>
+              <label class="option"><input type="checkbox" name="generos" value="moba" data-cy="genero-moba"><span>MOBA</span></label>
+              <label class="option"><input type="checkbox" name="generos" value="estrategia" data-cy="genero-estrategia"><span>Estrategia</span></label>
+              <label class="option"><input type="checkbox" name="generos" value="deportes" data-cy="genero-deportes"><span>Deportes</span></label>
+              <label class="option"><input type="checkbox" name="generos" value="terror" data-cy="genero-terror"><span>Terror</span></label>
+            </div>
+            <small class="error" data-error="generos" data-cy="error-generos"></small>
+          </fieldset>
+
+          <fieldset class="field" data-campo="nivel">
+            <legend>Nivel de juego *</legend>
+            <div class="options" data-cy="perfil-nivel">
+              <label class="option"><input type="radio" name="nivel" value="casual" data-cy="nivel-casual"><span>Casual</span></label>
+              <label class="option"><input type="radio" name="nivel" value="intermedio" data-cy="nivel-intermedio"><span>Intermedio</span></label>
+              <label class="option"><input type="radio" name="nivel" value="competitivo" data-cy="nivel-competitivo"><span>Competitivo</span></label>
+            </div>
+            <small class="error" data-error="nivel" data-cy="error-nivel"></small>
+          </fieldset>
+
+          <div class="field" data-campo="bio">
+            <label for="perfilBio">Biografía (opcional)</label>
+            <textarea class="textarea" id="perfilBio" name="bio" rows="3" placeholder="¿Qué te gusta jugar? ¿Buscas equipo?" data-cy="perfil-bio"></textarea>
+            <small class="counter" id="contadorBio" data-cy="contador-bio">0/200</small>
+            <small class="error" data-error="bio" data-cy="error-bio"></small>
+          </div>
+
+          <div class="field" data-campo="terminos">
+            <label class="check">
+              <input type="checkbox" id="perfilTerminos" name="terminos" data-cy="perfil-terminos">
+              <span>Acepto las reglas de la comunidad *</span>
+            </label>
+            <small class="error" data-error="terminos" data-cy="error-terminos"></small>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="btnGuardarPerfil" data-cy="btn-guardar-perfil">Guardar perfil</button>
+            <button type="reset" class="btn btn-ghost" data-cy="btn-limpiar-perfil">Limpiar</button>
+          </div>
+        </form>
+
+        <!-- Vista previa del perfil guardado -->
+        <aside class="profile-preview">
+          <div class="player-card" id="tarjetaJugador" data-cy="tarjeta-jugador"></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script src="../js/core/utils.js" defer></script>
+  <script src="../js/core/validaciones.js" defer></script>
+  <script src="../js/core/api.js" defer></script>
+  <script src="../js/core/almacenamiento.js" defer></script>
+  <script src="../js/core/modal.js" defer></script>
+  <script src="../js/core/layout.js" defer></script>
+  <script src="../js/apis/cheapshark.js" defer></script>
+  <script src="../js/apis/pokeapi.js" defer></script>
+  <script src="../js/apis/valorant.js" defer></script>
+  <script src="../js/apis/nintendo.js" defer></script>
+  <script src="../js/apis/minecraft.js" defer></script>
+  <script src="../js/paginas/perfil.js" defer></script>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

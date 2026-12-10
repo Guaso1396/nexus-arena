@@ -1,0 +1,35 @@
+/* =========================================================
+   paginas/minecraft.css · Estilos exclusivos de la página Minecraft
+   ========================================================= */
+
+/* Imagen del banner (opcional: si no existe queda el degradado) */
+.banner-minecraft .banner-bg {
+  background-image: url('../../img/banner-minecraft.jpg'), radial-gradient(circle at 80% 20%, #3c8527, #1b2a12 45%, var(--bg) 85%);
+}
+
+/* Dos herramientas lado a lado: servidores y skins */
+.mc-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+.mc-result { margin-top: 1.25rem; }
+.server-card {
+  display: grid; grid-template-columns: 64px 1fr; gap: 1rem; align-items: center;
+  padding: 1rem; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-solid);
+}
+.server-card img, .server-icon-ph { width: 64px; height: 64px; border-radius: 10px; image-rendering: pixelated; background: #1b2a12; }
+.server-card h4 { font-family: var(--font-display); font-size: 1rem; word-break: break-all; }
+.server-status { font-weight: 700; }
+.server-status.online { color: var(--lime); }
+.server-status.offline { color: var(--danger); }
+.server-motd { color: var(--muted); font-family: monospace; font-size: 0.95rem; grid-column: 1 / -1; white-space: pre-line; }
+.server-card .form-actions { grid-column: 1 / -1; }
+.quick-servers { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.quick-servers span { color: var(--muted); font-size: 0.9rem; }
+.saved-servers { list-style: none; display: grid; gap: 0.5rem; margin-top: 0.5rem; }
+.saved-servers li { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.55rem 0.8rem; border-radius: 10px; background: var(--surface-solid); border: 1px solid var(--border); }
+.saved-servers code { word-break: break-all; }
+.skin-view { display: grid; grid-template-columns: auto 1fr; gap: 1.25rem; align-items: center; padding: 1rem; border-radius: 14px; background: var(--surface-solid); border: 1px solid var(--border); }
+.skin-view .skin-body { height: 240px; image-rendering: pixelated; }
+.skin-view .skin-head { width: 72px; height: 72px; image-rendering: pixelated; border-radius: 8px; }
+.skin-view h4 { font-family: var(--font-display); }
+.mc-section-title { font-family: var(--font-display); font-size: 1.05rem; margin-bottom: 1rem; }
+
+@media (max-width: 960px) { .mc-layout { grid-template-columns: 1fr; } }
