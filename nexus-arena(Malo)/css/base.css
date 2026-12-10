@@ -1,8 +1,3 @@
-/* =========================================================
-   base.css · Variables, reinicio, tipografía y utilidades
-   Se carga en TODAS las páginas.
-   ========================================================= */
-
 :root {
   --bg: #07060d;
   --bg-2: #0e0c1a;
@@ -41,7 +36,7 @@ body {
 }
 body.loading, body.no-scroll { overflow: hidden; }
 
-/* El atributo hidden siempre oculta, aunque la clase defina display */
+/* Elementos ocultos */
 [hidden] { display: none !important; }
 
 img { max-width: 100%; display: block; }
@@ -97,7 +92,7 @@ main { position: relative; z-index: 2; animation: pageIn 0.5s ease both; }
   background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px);
 }
 
-/* Modo retro (código Konami) */
+/* Modo retro */
 body.retro { --cyan: #39ff14; --pink: #ffea00; --violet: #ff6a00; --lime: #39ff14; }
 body.retro .scanlines { background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.35) 0 2px, transparent 2px 4px); }
 body.retro img { image-rendering: pixelated; }

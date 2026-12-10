@@ -1,8 +1,4 @@
 'use strict';
-/* =========================================================
-   paginas/listas.js · Ver, crear, vaciar, eliminar,
-   exportar e importar listas
-   ========================================================= */
 
 const estadoListas = { activa: 'fav', fuente: '' };
 
@@ -61,7 +57,7 @@ function pintarListas() {
   pintarElementosLista(lista);
 }
 
-/* ---------- Acciones ---------- */
+// Acciones
 function alCrearLista(e) {
   e.preventDefault();
   const form = e.target;

@@ -17,10 +17,9 @@
   <!-- Estilos de esta página -->
   <link rel="stylesheet" href="css/paginas/inicio.css">
 </head>
-<!-- data-page: qué página es · data-root: ruta hasta la carpeta principal -->
 <body class="loading" data-page="inicio" data-root="./">
 
-  <!-- Pantalla de carga (solo en la portada) -->
+  <!-- Pantalla de carga -->
   <div id="loader" class="loader" aria-hidden="true" data-cy="pantalla-carga">
     <div class="loader-logo">NEXUS<span>ARENA</span></div>
     <div class="loader-bar"><span id="loaderFill"></span></div>
@@ -52,7 +51,7 @@
       <a href="#destacados" class="scroll-hint" aria-label="Bajar a destacados" data-scroll><span></span></a>
     </section>
 
-    <!-- Ofertas destacadas (CheapShark) -->
+    <!-- Ofertas destacadas -->
     <section class="container section" id="destacados">
       <div class="section-head reveal">
         <div>
@@ -64,7 +63,7 @@
       <div class="grid deals-grid" id="ofertasDestacadas" data-cy="ofertas-destacadas"></div>
     </section>
 
-    <!-- Accesos a cada sección -->
+    <!-- Secciones -->
     <section class="container section">
       <div class="section-head reveal">
         <div>
@@ -113,7 +112,7 @@
     </section>
   </main>
 
-  <!-- Scripts: primero el núcleo, luego las APIs, la página y al final main.js -->
+  <!-- Scripts -->
   <script src="js/core/utils.js" defer></script>
   <script src="js/core/validaciones.js" defer></script>
   <script src="js/core/api.js" defer></script>

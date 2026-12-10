@@ -1,9 +1,6 @@
 'use strict';
-/* =========================================================
-   paginas/minecraft.js · Estado de servidores y skins
-   ========================================================= */
 
-/* ---------- Servidores ---------- */
+// Servidores
 function pintarServidoresRapidos() {
   $('#servidoresRapidos').innerHTML = '<span>Prueba con:</span>' + SERVIDORES_POPULARES.map((s) => (
     `<button type="button" class="chip" data-servidor-rapido="${esc(s.direccion)}" data-edicion="${s.edicion}" data-cy="servidor-rapido">${esc(s.direccion)}</button>`
@@ -47,7 +44,7 @@ function pintarServidoresGuardados() {
     : '<li class="muted" data-cy="servidores-vacio">Aún no guardas servidores.</li>';
 }
 
-/* ---------- Skins ---------- */
+// Skins
 function alVerSkin(e) {
   e.preventDefault();
   const form = e.target;
@@ -57,7 +54,7 @@ function alVerSkin(e) {
   $('#resultadoSkin').innerHTML = validacion.valido ? vistaSkin(form.usuario.value.trim()) : '';
 }
 
-/* ---------- Eventos ---------- */
+// Eventos
 function activarEventosMinecraft() {
   $('#formServidor').addEventListener('submit', alConsultarServidor);
   $('#formSkin').addEventListener('submit', alVerSkin);

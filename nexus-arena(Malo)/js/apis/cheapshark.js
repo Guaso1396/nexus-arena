@@ -1,8 +1,4 @@
 'use strict';
-/* =========================================================
-   apis/cheapshark.js · Tarjeta y detalle de juegos en oferta
-   API: https://www.cheapshark.com (precios en USD)
-   ========================================================= */
 
 const CALIFICACIONES_STEAM = Object.freeze({
   'Overwhelmingly Positive': 'Extremadamente positivas', 'Very Positive': 'Muy positivas', Positive: 'Positivas',
@@ -10,10 +6,7 @@ const CALIFICACIONES_STEAM = Object.freeze({
   Negative: 'Negativas', 'Very Negative': 'Muy negativas', 'Overwhelmingly Negative': 'Extremadamente negativas',
 });
 
-/**
- * Tarjeta de un juego. oferta: { gameID, title, steamAppID, thumb, salePrice, normalPrice,
- * metacriticScore, steamRatingText, storeID, desde } (desde = true en resultados de búsqueda)
- */
+// Tarjeta de un juego
 function tarjetaOferta(oferta, tiendas = {}) {
   const clave = `deal:${oferta.gameID}`;
   const cabecera = imagenSteam(oferta.steamAppID);
@@ -57,7 +50,7 @@ function tarjetaOferta(oferta, tiendas = {}) {
   </article>`;
 }
 
-/** Fila de la tabla comparativa de tiendas. */
+// Fila de la tabla comparativa de tiendas
 function filaTienda(oferta, tiendas, esMejor) {
   const tienda = tiendas[oferta.storeID];
   return `<tr class="${esMejor ? 'best' : ''}" data-cy="fila-tienda">
@@ -69,7 +62,7 @@ function filaTienda(oferta, tiendas, esMejor) {
   </tr>`;
 }
 
-/** Formulario para crear una alerta de precio de este juego. */
+// Formulario de alerta
 function formularioAlerta(idJuego, nombre, precioActual) {
   const yaExiste = obtenerAlertas().some((a) => a.idJuego === String(idJuego));
   if (yaExiste) return '<p class="small" data-cy="alerta-existente">✓ Ya tienes una alerta de precio para este juego (mírala en Ofertas).</p>';
@@ -103,7 +96,7 @@ function alEnviarAlerta(form) {
   form.outerHTML = '<p class="small" data-cy="alerta-creada">✓ Alerta creada. Revísala en la página de Ofertas.</p>';
 }
 
-/** Detalle de un juego: precios por tienda + mínimo histórico + alerta. */
+// Detalle de un juego
 async function detalleOferta(id) {
   const [juego, tiendas] = await Promise.all([obtenerJuego(id), obtenerMapaTiendas().catch(() => ({}))]);
   const info = juego.info || {};

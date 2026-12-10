@@ -1,10 +1,4 @@
 'use strict';
-/* =========================================================
-   core/almacenamiento.js · Datos guardados en el navegador
-   (localStorage): listas, perfil, reseñas y alertas de precio.
-   Cada cambio dispara el evento "nexus:cambio" para que las
-   páginas se vuelvan a pintar.
-   ========================================================= */
 
 const CLAVES = Object.freeze({
   listas: 'nexus-listas-v2',
@@ -15,7 +9,7 @@ const CLAVES = Object.freeze({
   biblioteca: 'nexus-biblioteca-v1',
 });
 
-/* ---------- Lectura y escritura genéricas ---------- */
+// Lectura y escritura genéricas
 function leerDato(clave, porDefecto) {
   try {
     const texto = localStorage.getItem(clave);
@@ -39,7 +33,7 @@ function avisarCambio(tipo) {
   document.dispatchEvent(new CustomEvent('nexus:cambio', { detail: { tipo } }));
 }
 
-/* ---------- Registro de lo que se muestra (juegos y personajes) ---------- */
+// Registro de elementos
 const ENTIDADES = new Map();
 const FUENTES = Object.freeze({
   deal: { etiqueta: 'Juego PC', color: '#00f0ff' },
@@ -48,13 +42,12 @@ const FUENTES = Object.freeze({
   nin: { etiqueta: 'Nintendo', color: '#e60012' },
 });
 
-/** entidad: { clave, fuente, id, nombre, img, sub, contener } */
 function registrarEntidad(entidad) {
   ENTIDADES.set(entidad.clave, { ...(ENTIDADES.get(entidad.clave) || {}), ...entidad });
   return entidad.clave;
 }
 
-/* ---------- Listas ---------- */
+// Listas
 const LISTAS_INICIALES = [
   { id: 'fav', nombre: 'Favoritos', fija: true, elementos: [] },
   { id: 'probar', nombre: 'Por probar', fija: true, elementos: [] },
@@ -76,7 +69,7 @@ function buscarLista(id) { return listas.find((l) => l.id === id); }
 function estaEnLista(idLista, clave) { return Boolean(buscarLista(idLista)?.elementos.some((e) => e.clave === clave)); }
 function buscarElementoGuardado(clave) { return listas.flatMap((l) => l.elementos).find((e) => e.clave === clave); }
 
-/** Agrega o quita un elemento de una lista. Devuelve true si quedó agregado. */
+// Agregar o quitar de una lista
 function alternarEnLista(idLista, clave) {
   const lista = buscarLista(idLista);
   const entidad = ENTIDADES.get(clave) || buscarElementoGuardado(clave);
@@ -96,7 +89,7 @@ function alternarEnLista(idLista, clave) {
   return posicion < 0;
 }
 
-/** Crea una lista si el nombre pasa la validación. */
+// Crear lista
 function crearLista(nombre) {
   const validacion = validarNombreLista(nombre, listas);
   if (!validacion.valido) return { ok: false, error: validacion.mensaje };
@@ -122,7 +115,7 @@ function vaciarLista(id) {
   return true;
 }
 
-/** Importa una lista desde un objeto ya leído del JSON. */
+// Importar lista
 function importarLista(datos) {
   const validacion = validarListaImportada(datos);
   if (!validacion.valido) return { ok: false, error: validacion.mensaje };
@@ -136,7 +129,7 @@ function importarLista(datos) {
   return { ok: true, lista };
 }
 
-/** Descarga una lista como archivo .json */
+// Descargar lista
 function exportarLista(id) {
   const lista = buscarLista(id);
   if (!lista) return;
@@ -154,7 +147,7 @@ function contarElementosGuardados() {
   return new Set(listas.flatMap((l) => l.elementos.map((e) => e.clave))).size;
 }
 
-/* ---------- Ayudas visuales de listas ---------- */
+// Ayudas visuales de listas
 const ICONO_CORAZON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8 3.6 4.5 7.2 4.5c2 0 3.5 1.1 4.8 2.8 1.3-1.7 2.8-2.8 4.8-2.8 3.6 0 5.7 3.5 4.5 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>';
 
 function botonFavorito(clave) {
@@ -182,7 +175,7 @@ function actualizarContadorListas() {
   contador.classList.add('bump');
 }
 
-/* ---------- Perfil de jugador ---------- */
+// Perfil de jugador
 function obtenerPerfil() { return leerDato(CLAVES.perfil, null); }
 
 function guardarPerfil(datos) {
@@ -207,11 +200,11 @@ function guardarPerfil(datos) {
 }
 
 function eliminarPerfil() {
-  try { localStorage.removeItem(CLAVES.perfil); } catch { /* sin acceso */ }
+  try { localStorage.removeItem(CLAVES.perfil); } catch {}
   avisarCambio('perfil');
 }
 
-/* ---------- Reseñas (una por juego o personaje) ---------- */
+// Reseñas
 function obtenerResenas() { return leerDato(CLAVES.resenas, {}); }
 function obtenerResena(clave) { return obtenerResenas()[clave] || null; }
 
@@ -243,7 +236,7 @@ function estrellasTexto(calificacion) {
   return '★'.repeat(n) + '☆'.repeat(5 - n);
 }
 
-/* ---------- Alertas de precio ---------- */
+// Alertas de precio
 function obtenerAlertas() { return leerDato(CLAVES.alertas, []); }
 
 function crearAlerta({ idJuego, nombre, precioObjetivo, precioActual }) {
@@ -278,7 +271,7 @@ function actualizarPrecioAlerta(id, precioActual) {
   guardarDato(CLAVES.alertas, alertas);
 }
 
-/* ---------- Servidores de Minecraft guardados ---------- */
+// Servidores de Minecraft guardados
 function obtenerServidores() { return leerDato(CLAVES.servidores, []); }
 
 function guardarServidor(direccion, edicion) {
@@ -299,10 +292,10 @@ function eliminarServidor(id) {
   avisarCambio('servidores');
 }
 
-/* ---------- Mi biblioteca (CRUD de juegos propios) ---------- */
+// Mi biblioteca
 function obtenerJuegosBiblioteca() { return leerDato(CLAVES.biblioteca, []); }
 
-/** Crea o actualiza un juego. Si datos.id existe, lo edita. */
+// Crear o editar juego
 function guardarJuegoBiblioteca(datos) {
   const validacion = validarJuego(datos);
   if (!validacion.valido) return { ok: false, errores: validacion.errores };

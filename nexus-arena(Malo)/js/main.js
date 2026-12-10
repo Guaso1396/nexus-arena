@@ -1,9 +1,4 @@
 'use strict';
-/* =========================================================
-   main.js · Punto de arranque (se carga de último en cada HTML)
-   1. Arma las partes comunes (encabezado, pie, modal, fondo).
-   2. Ejecuta la función de la página según <body data-page="...">.
-   ========================================================= */
 
 function iniciarAplicacion() {
   iniciarLayout();

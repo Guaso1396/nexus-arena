@@ -1,13 +1,9 @@
 'use strict';
-/* =========================================================
-   apis/valorant.js · Tarjeta y detalle de agentes de Valorant
-   API: https://valorant-api.com (textos en español de México)
-   ========================================================= */
 
 const RANURAS_VALORANT = Object.freeze({ Grenade: 'C', Ability1: 'Q', Ability2: 'E', Ultimate: 'X · Definitiva', Passive: 'Pasiva' });
 const ORDEN_RANURAS = ['Grenade', 'Ability1', 'Ability2', 'Ultimate', 'Passive'];
 
-/** Convierte "ff4655ff" en "#ff4655ff" solo si es un color hexadecimal válido. */
+// Color del agente
 function colorHex(valor) { return /^[0-9a-f]{6,8}$/i.test(valor) ? `#${valor}` : null; }
 
 function gradienteAgente(agente) {

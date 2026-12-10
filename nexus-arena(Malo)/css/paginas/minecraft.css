@@ -1,13 +1,9 @@
-/* =========================================================
-   paginas/minecraft.css · Estilos exclusivos de la página Minecraft
-   ========================================================= */
-
-/* Imagen del banner (opcional: si no existe queda el degradado) */
+/* Imagen del banner */
 .banner-minecraft .banner-bg {
   background-image: url('../../img/banner-minecraft.jpg'), radial-gradient(circle at 80% 20%, #3c8527, #1b2a12 45%, var(--bg) 85%);
 }
 
-/* Dos herramientas lado a lado: servidores y skins */
+/* Servidores y skins */
 .mc-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
 .mc-result { margin-top: 1.25rem; }
 .server-card {

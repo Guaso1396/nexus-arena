@@ -1,8 +1,4 @@
 'use strict';
-/* =========================================================
-   apis/pokeapi.js · Tarjeta y detalle de Pokémon
-   API: https://pokeapi.co
-   ========================================================= */
 
 const GENERACIONES = Object.freeze([
   { n: 1, desde: 1, hasta: 151, region: 'Kanto' }, { n: 2, desde: 152, hasta: 251, region: 'Johto' },
@@ -35,7 +31,7 @@ function etiquetaTipo(tipo) {
   return `<span class="pill solid" style="--pill:${color}">${esc(texto)}</span>`;
 }
 
-/** p: { id, name } · tipoActivo: clave del tipo filtrado (opcional) */
+// Tarjeta de Pokémon
 function tarjetaPokemon(p, tipoActivo = '') {
   const nombre = nombrePokemon(p.name);
   const numero = `#${rellenarNumero(p.id)}`;

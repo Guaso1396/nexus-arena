@@ -1,17 +1,6 @@
 'use strict';
-/* =========================================================
-   core/validaciones.js · Reglas de negocio como FUNCIONES PURAS
-   ---------------------------------------------------------
-   Ninguna función de este archivo toca el DOM ni el almacenamiento:
-   reciben datos y devuelven un resultado. Por eso son ideales para
-   pruebas de CAJA BLANCA (recorrer cada rama "if") y CAJA NEGRA
-   (particiones de equivalencia y valores límite).
 
-   Desde Cypress se pueden llamar así:
-     cy.window().then((win) => win.Validaciones.validarEdad(12));
-   ========================================================= */
-
-/* Reglas centralizadas (los límites aparecen en docs/casos-de-uso.md) */
+// Reglas
 const REGLAS = Object.freeze({
   nombre: { min: 3, max: 40 },
   gamertag: { min: 3, max: 16 },
@@ -32,10 +21,9 @@ const NIVELES_VALIDOS = ['casual', 'intermedio', 'competitivo'];
 const FUENTES_VALIDAS = ['deal', 'poke', 'val', 'nin'];
 const ESTADOS_JUEGO = ['jugando', 'completado', 'pendiente', 'abandonado'];
 
-/** Forma estándar de respuesta de un validador de un solo campo. */
 function resultado(valido, mensaje = '') { return { valido, mensaje }; }
 
-/* ---------- Perfil de jugador ---------- */
+// Perfil de jugador
 
 function validarNombre(nombre) {
   const t = String(nombre ?? '').trim();
@@ -107,7 +95,7 @@ function validarTerminos(acepto) {
   return resultado(true);
 }
 
-/** Valida el perfil completo. Devuelve { valido, errores: { campo: mensaje } } */
+// Validar perfil
 function validarPerfil(datos = {}) {
   const revisiones = {
     nombre: validarNombre(datos.nombre),
@@ -125,9 +113,8 @@ function validarPerfil(datos = {}) {
   return { valido: Object.keys(errores).length === 0, errores };
 }
 
-/* ---------- Listas ---------- */
+// Listas
 
-/** listasExistentes: arreglo de listas actuales [{ nombre }] */
 function validarNombreLista(nombre, listasExistentes = []) {
   const t = String(nombre ?? '').trim();
   if (t === '') return resultado(false, 'Escribe un nombre para la lista.');
@@ -139,7 +126,7 @@ function validarNombreLista(nombre, listasExistentes = []) {
   return resultado(true);
 }
 
-/** Revisa que un archivo JSON importado tenga la forma de una lista. */
+// Validar lista importada
 function validarListaImportada(datos) {
   if (!datos || typeof datos !== 'object' || Array.isArray(datos)) return resultado(false, 'El archivo no contiene una lista válida.');
   if (typeof datos.nombre !== 'string' || datos.nombre.trim() === '') return resultado(false, 'La lista no tiene nombre.');
@@ -152,7 +139,7 @@ function validarListaImportada(datos) {
   return resultado(true);
 }
 
-/* ---------- Reseñas ---------- */
+// Reseñas
 
 function validarResena(calificacion, comentario) {
   const errores = {};
@@ -166,9 +153,8 @@ function validarResena(calificacion, comentario) {
   return { valido: Object.keys(errores).length === 0, errores };
 }
 
-/* ---------- Ofertas y alertas de precio ---------- */
+// Ofertas y alertas de precio
 
-/** El precio objetivo debe estar entre 0,01 y 999,99, con máximo 2 decimales y ser MENOR al precio actual. */
 function validarPrecioObjetivo(valor, precioActual) {
   const texto = String(valor ?? '').trim().replace(',', '.');
   if (texto === '') return resultado(false, 'Escribe el precio que quieres pagar.');
@@ -183,7 +169,7 @@ function validarPrecioObjetivo(valor, precioActual) {
   return resultado(true);
 }
 
-/** Estado de una alerta: 'alcanzada' | 'pendiente' | 'invalida' */
+// Estado de alerta
 function evaluarAlerta(precioActual, precioObjetivo) {
   const actual = Number(precioActual);
   const objetivo = Number(precioObjetivo);
@@ -193,7 +179,7 @@ function evaluarAlerta(precioActual, precioObjetivo) {
   return 'pendiente';
 }
 
-/** Porcentaje de descuento entero entre 0 y 100. */
+// Descuento
 function calcularDescuento(precioNormal, precioOferta) {
   const normal = Number(precioNormal);
   const oferta = Number(precioOferta);
@@ -203,7 +189,6 @@ function calcularDescuento(precioNormal, precioOferta) {
   return Math.round((1 - oferta / normal) * 100);
 }
 
-/** 'alta' (75+), 'media' (50-74), 'baja' (1-49) o 'sin-dato'. */
 function clasificarMetacritic(puntaje) {
   const n = Number(puntaje);
   if (!Number.isFinite(n) || n <= 0) return 'sin-dato';
@@ -212,12 +197,9 @@ function clasificarMetacritic(puntaje) {
   return 'baja';
 }
 
-/* ---------- Minecraft ---------- */
+// Minecraft
 
-/**
- * Dirección de servidor: dominio (mc.hypixel.net) o IPv4 (192.168.1.10), con puerto opcional (:25565).
- * Devuelve { valido, mensaje, host, puerto }
- */
+// Dirección de servidor
 function validarDireccionServidor(direccion) {
   const t = String(direccion ?? '').trim().toLowerCase();
   if (t === '') return { ...resultado(false, 'Escribe la dirección del servidor.'), host: '', puerto: null };
@@ -248,7 +230,7 @@ function validarDireccionServidor(direccion) {
   return { ...resultado(true), host, puerto };
 }
 
-/** Usuario de Minecraft Java: 3 a 16 caracteres, letras, números o guion bajo. */
+// Usuario de Minecraft
 function validarUsuarioMinecraft(usuario) {
   const t = String(usuario ?? '').trim();
   if (t === '') return resultado(false, 'Escribe un nombre de usuario.');
@@ -258,9 +240,8 @@ function validarUsuarioMinecraft(usuario) {
   return resultado(true);
 }
 
-/* ---------- Mi biblioteca ---------- */
+// Mi biblioteca
 
-/** hoy: fecha "AAAA-MM-DD" de referencia (se puede pasar en las pruebas). */
 function validarJuego(datos = {}, hoy = new Date().toISOString().slice(0, 10)) {
   const errores = {};
   const nombre = String(datos.nombre ?? '').trim();
@@ -298,7 +279,7 @@ function validarJuego(datos = {}, hoy = new Date().toISOString().slice(0, 10)) {
 
 function formatoHoras(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
 
-/** Totales de la biblioteca: { total, horas, completados, porcentajeCompletado, promedioCalificacion, masJugado } */
+// Resumen
 function calcularResumenBiblioteca(juegos = []) {
   if (!Array.isArray(juegos) || juegos.length === 0) {
     return { total: 0, horas: 0, completados: 0, porcentajeCompletado: 0, promedioCalificacion: null, masJugado: null };
@@ -320,9 +301,6 @@ function calcularResumenBiblioteca(juegos = []) {
   };
 }
 
-/* Expuestas en un solo objeto:
-   - en el navegador: window.Validaciones (para Cypress o la consola)
-   - en Node.js: module.exports (para las pruebas unitarias de tests/unitarias) */
 const Validaciones = Object.freeze({
   REGLAS, validarNombre, validarGamertag, validarCorreo, validarEdad, validarPlataforma, validarGeneros,
   validarNivel, validarBio, validarTerminos, validarPerfil, validarNombreLista, validarListaImportada,

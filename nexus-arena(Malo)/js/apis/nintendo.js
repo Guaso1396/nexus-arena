@@ -1,13 +1,9 @@
 'use strict';
-/* =========================================================
-   apis/nintendo.js · Personajes de Nintendo (figuras amiibo)
-   API: AmiiboAPI (amiiboapi.org / amiiboapi.com)
-   ========================================================= */
 
 const REGIONES_AMIIBO = Object.freeze({ na: 'América', eu: 'Europa', jp: 'Japón', au: 'Australia' });
 const TIPOS_AMIIBO = Object.freeze({ Figure: 'Figura', Card: 'Tarjeta', Yarn: 'Figura de lana', Band: 'Pulsera' });
 
-/** Fecha de lanzamiento más antigua entre todas las regiones (o null). */
+// Fecha de lanzamiento
 function primerLanzamiento(amiibo) {
   const fechas = Object.values(amiibo.release || {}).filter(Boolean).sort();
   return fechas[0] || null;

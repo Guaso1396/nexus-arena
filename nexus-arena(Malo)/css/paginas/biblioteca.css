@@ -1,13 +1,9 @@
-/* =========================================================
-   paginas/biblioteca.css · Estilos exclusivos de la página Mi biblioteca
-   ========================================================= */
-
-/* Imagen del banner (opcional: si no existe queda el degradado) */
+/* Imagen del banner */
 .banner-biblioteca .banner-bg {
   background-image: url('../../img/banner-biblioteca.jpg'), radial-gradient(circle at 80% 20%, #ff7a00, #3a1a05 45%, var(--bg) 85%);
 }
 
-/* Formulario a la izquierda, colección a la derecha */
+/* Formulario y colección */
 .library-layout { display: grid; grid-template-columns: 400px 1fr; gap: 1.5rem; align-items: start; }
 .library-form { position: sticky; top: calc(var(--header-h) + 1rem); }
 .library-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-bottom: 1.25rem; }

@@ -1,12 +1,8 @@
-/* =========================================================
-   paginas/inicio.css · Portada (index.html)
-   ========================================================= */
-
 .hero {
   position: relative; min-height: 100vh; min-height: 100svh;
   display: flex; align-items: center; padding: calc(var(--header-h) + 2rem) 0 5rem; overflow: hidden;
 }
-/* hero.jpg es opcional: si no existe se ve solo el degradado */
+/* Imagen de portada */
 .hero-bg {
   position: absolute; inset: 0;
   background:

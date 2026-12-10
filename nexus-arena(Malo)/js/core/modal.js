@@ -1,10 +1,4 @@
 'use strict';
-/* =========================================================
-   core/modal.js · Ventana de detalle compartida por todas las APIs
-   Cada módulo de js/apis/ registra su función de detalle con
-   registrarDetalle('fuente', funcion). La función devuelve
-   { clave, acento, html }.
-   ========================================================= */
 
 const DETALLES = {};
 let ultimoFoco = null;
@@ -14,7 +8,7 @@ let audioActual = null;
 
 function registrarDetalle(fuente, funcion) { DETALLES[fuente] = funcion; }
 
-/** Inserta el HTML del modal y de las notificaciones en la página. */
+// Crear modal
 function crearModal() {
   document.body.insertAdjacentHTML('beforeend', `
     <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden data-cy="modal">
@@ -29,7 +23,7 @@ function crearModal() {
     <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>`);
 }
 
-/** Abre el detalle de un juego o personaje. clave: "fuente:id" (ej: "poke:25") */
+// Abrir modal
 async function abrirDetalle(clave) {
   const separador = clave.indexOf(':');
   const fuente = clave.slice(0, separador);
@@ -57,7 +51,7 @@ async function abrirDetalle(clave) {
   claveModalActual = clave;
   try {
     const respuesta = await DETALLES[fuente](id);
-    if (turno !== turnoModal) return; // el usuario ya cerró o abrió otro
+    if (turno !== turnoModal) return;
     contenido.innerHTML = respuesta.html;
     if (respuesta.acento) panel.style.setProperty('--m-accent', respuesta.acento);
     pintarListasDelModal();
@@ -70,7 +64,7 @@ async function abrirDetalle(clave) {
   }
 }
 
-/** Botones "Guardar en lista" dentro del modal. */
+// Botones de guardar en lista
 function pintarListasDelModal() {
   const clave = claveModalActual;
   $('#modalListas').innerHTML = '<span>Guardar en lista:</span>' + listas.map((l) => {
@@ -80,7 +74,7 @@ function pintarListasDelModal() {
   }).join('');
 }
 
-/** Formulario de reseña (1 a 5 estrellas + comentario). */
+// Formulario de reseña
 function pintarResenaDelModal() {
   const resena = obtenerResena(claveModalActual);
   const estrellas = [5, 4, 3, 2, 1].map((n) => `
@@ -152,7 +146,7 @@ function detenerSonido() {
   if (audioActual) { audioActual.pause(); audioActual = null; }
 }
 
-/** Botón "Sorpréndeme": abre un personaje de Nintendo, un Pokémon o un agente al azar. */
+// Botón Sorpréndeme
 async function sorprenderme() {
   const fuente = elegirAlAzar(['nin', 'poke', 'val']);
   try {

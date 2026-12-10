@@ -1,8 +1,4 @@
 'use strict';
-/* =========================================================
-   paginas/biblioteca.js · CRUD de juegos propios
-   (Crear, Leer/listar, Actualizar/editar y Eliminar)
-   ========================================================= */
 
 const NOMBRES_PLATAFORMA = Object.freeze({ pc: 'PC', playstation: 'PlayStation', xbox: 'Xbox', switch: 'Nintendo Switch', movil: 'Móvil' });
 const ESTADOS = Object.freeze({
@@ -13,7 +9,7 @@ const ESTADOS = Object.freeze({
 });
 const estadoBiblioteca = { filtro: '', busqueda: '', orden: 'reciente' };
 
-/* ---------- Formulario ---------- */
+// Formulario
 function leerFormularioJuego(form) {
   return {
     id: form.idJuego.value || undefined,
@@ -40,7 +36,7 @@ function llenarFormularioJuego(juego) {
   actualizarContador(form.notas, $('#contadorNotas'), REGLAS.juego.notasMax);
 }
 
-/** Cambia el formulario entre modo "Agregar" y modo "Editar". */
+// Modo agregar o editar
 function modoEdicion(activo, nombre = '') {
   $('#tituloFormJuego').textContent = activo ? `Editar: ${nombre}` : 'Agregar juego';
   $('#btnGuardarJuego').textContent = activo ? 'Guardar cambios' : 'Agregar';
@@ -72,7 +68,7 @@ function alGuardarJuego(e) {
   reiniciarFormularioJuego();
 }
 
-/* ---------- Listado ---------- */
+// Listado
 function filtrarYOrdenarJuegos(juegos) {
   const texto = normalizarTexto(estadoBiblioteca.busqueda);
   const filtrados = juegos.filter((j) => (
@@ -129,7 +125,7 @@ function pintarBiblioteca() {
   vacio.textContent = juegos.length ? 'Ningún juego coincide con el filtro.' : 'Aún no tienes juegos. Agrega el primero con el formulario.';
 }
 
-/* ---------- Eventos ---------- */
+// Eventos
 function activarEventosBiblioteca() {
   const form = $('#formJuego');
   form.addEventListener('submit', alGuardarJuego);

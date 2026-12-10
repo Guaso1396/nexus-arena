@@ -1,9 +1,4 @@
 'use strict';
-/* =========================================================
-   core/api.js · Conexión con las 5 APIs públicas
-   Todas las peticiones pasan por obtenerJSON(), que guarda
-   las respuestas en caché para no repetir llamadas.
-   ========================================================= */
 
 const API = Object.freeze({
   cheapshark: 'https://www.cheapshark.com/api/1.0',
@@ -18,20 +13,20 @@ const UNA_SEMANA = 7 * 24 * UNA_HORA;
 const QUINCE_MIN = 15 * 60 * 1000;
 const cacheMemoria = new Map();
 
-/* ---------- Caché en sessionStorage ---------- */
+// Caché en sessionStorage
 function leerCacheSesion(url, ttl) {
   try {
     const guardado = JSON.parse(sessionStorage.getItem('nx:' + url));
     if (guardado && Date.now() - guardado.t < ttl) return guardado.d;
-  } catch { /* sessionStorage no disponible */ }
+  } catch {}
   return undefined;
 }
 
 function guardarCacheSesion(url, datos) {
-  try { sessionStorage.setItem('nx:' + url, JSON.stringify({ t: Date.now(), d: datos })); } catch { /* lleno */ }
+  try { sessionStorage.setItem('nx:' + url, JSON.stringify({ t: Date.now(), d: datos })); } catch {}
 }
 
-/** Traduce los errores técnicos a mensajes entendibles. */
+// Mensajes de error
 function traducirErrorRed(error, respuesta) {
   if (respuesta && respuesta.status === 429) return new Error('La API recibió demasiadas peticiones. Espera un momento y reintenta.');
   if (respuesta && !respuesta.ok) return new Error(`La API respondió con error ${respuesta.status}.`);
@@ -40,7 +35,7 @@ function traducirErrorRed(error, respuesta) {
   return error;
 }
 
-/** Pide un JSON con caché y tiempo límite de 15 s. */
+// Pedir datos
 function obtenerJSON(url, { ttl = UNA_HORA } = {}) {
   if (cacheMemoria.has(url)) return cacheMemoria.get(url);
 
@@ -73,7 +68,7 @@ function obtenerJSON(url, { ttl = UNA_HORA } = {}) {
   return peticion;
 }
 
-/* ---------- CheapShark (ofertas de PC, precios en USD) ---------- */
+// CheapShark
 function obtenerTiendas() { return obtenerJSON(`${API.cheapshark}/stores`, { ttl: 24 * UNA_HORA }); }
 
 let mapaTiendas = null;
@@ -99,10 +94,10 @@ function iconoTienda(tienda) {
 function imagenSteam(appId) {
   return appId ? `https://cdn.cloudflare.steamstatic.com/steam/apps/${appId}/header.jpg` : '';
 }
-/** Enlace obligatorio de CheapShark para enviar al usuario a una oferta. */
+// Enlace de oferta
 function enlaceOferta(dealID) { return `https://www.cheapshark.com/redirect?dealID=${dealID}`; }
 
-/* ---------- PokéAPI ---------- */
+// PokéAPI
 function obtenerListaPokemon(desde, hasta) {
   return obtenerJSON(`${API.poke}/pokemon?${construirQuery({ limit: hasta - desde + 1, offset: desde - 1 })}`, { ttl: UNA_SEMANA });
 }
@@ -111,13 +106,12 @@ function obtenerEspecie(id) { return obtenerJSON(`${API.poke}/pokemon-species/${
 function obtenerTipoPokemon(tipo) { return obtenerJSON(`${API.poke}/type/${tipo}`, { ttl: UNA_SEMANA }); }
 function contarPokemon() { return obtenerJSON(`${API.poke}/pokemon-species?limit=1`, { ttl: UNA_SEMANA }).then((d) => d.count); }
 
-/* ---------- Valorant-API (en español de México) ---------- */
+// Valorant-API
 function obtenerAgentes() {
   return obtenerJSON(`${API.valorant}/agents?isPlayableCharacter=true&language=es-MX`).then((r) => r.data);
 }
 
-/* ---------- AmiiboAPI (Nintendo) ---------- */
-/** Prueba el dominio principal y, si falla, el alternativo. */
+// AmiiboAPI
 async function obtenerAmiibos() {
   let ultimoError;
   for (const base of API.amiibo) {
@@ -131,8 +125,7 @@ async function obtenerAmiibos() {
   throw ultimoError;
 }
 
-/* ---------- Minecraft ---------- */
-/** edicion: 'java' | 'bedrock'. Las respuestas se guardan 5 minutos en caché. */
+// Minecraft
 function consultarServidor(direccion, edicion = 'java') {
   const ruta = edicion === 'bedrock' ? 'bedrock/3' : '3';
   return obtenerJSON(`${API.mcsrvstat}/${ruta}/${encodeURIComponent(direccion)}`, { ttl: 5 * 60 * 1000 });

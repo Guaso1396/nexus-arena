@@ -1,7 +1,4 @@
 'use strict';
-/* =========================================================
-   paginas/ofertas.js · Listas de ofertas, búsqueda y alertas
-   ========================================================= */
 
 const LISTAS_OFERTAS = [
   { id: 'top', texto: 'Mejores ofertas', parametros: { sortBy: 'Deal Rating' } },
@@ -14,7 +11,7 @@ const LISTAS_OFERTAS = [
 const OFERTAS_POR_PAGINA = 30;
 const estadoOfertas = { lista: 'top', tienda: '', pagina: 0, vistos: new Set(), modo: 'lista', busqueda: '' };
 
-/* ---------- Pestañas y filtros ---------- */
+// Pestañas y filtros
 function pintarPestanasOfertas() {
   $('#pestanasOfertas').innerHTML = LISTAS_OFERTAS.map((l) => {
     const activa = estadoOfertas.modo === 'lista' && l.id === estadoOfertas.lista;
@@ -31,10 +28,10 @@ async function cargarFiltroTiendas() {
       .map((t) => `<option value="${esc(t.storeID)}">${esc(t.storeName)}</option>`)
       .join('');
     $('#filtroTienda').insertAdjacentHTML('beforeend', opciones);
-  } catch { /* si falla, el filtro queda solo con "Todas" */ }
+  } catch {}
 }
 
-/* ---------- Listas de ofertas ---------- */
+// Listas de ofertas
 async function cargarOfertas(reiniciar) {
   const grid = $('#gridOfertas');
   const botonMas = $('#cargarMasOfertas');
@@ -82,7 +79,7 @@ async function cargarOfertas(reiniciar) {
   }
 }
 
-/* ---------- Búsqueda de cualquier juego ---------- */
+// Búsqueda de cualquier juego
 async function buscarJuegosPorNombre() {
   const grid = $('#gridOfertas');
   const info = $('#infoOfertas');
@@ -119,7 +116,7 @@ function volverAListas() {
   cargarOfertas(true);
 }
 
-/* ---------- Alertas de precio ---------- */
+// Alertas de precio
 function pintarAlertas() {
   const alertas = obtenerAlertas();
   $('#contadorAlertas').textContent = alertas.length;
@@ -144,7 +141,7 @@ function pintarAlertas() {
   }).join('');
 }
 
-/** Consulta el precio actual de cada alerta y actualiza su estado. */
+// Actualizar alertas
 async function revisarAlertas() {
   const alertas = obtenerAlertas();
   if (!alertas.length) { mostrarToast('No tienes alertas para revisar.', 'warn'); return; }
@@ -160,7 +157,7 @@ async function revisarAlertas() {
         actualizarPrecioAlerta(alerta.id, mejor);
         if (evaluarAlerta(mejor, alerta.precioObjetivo) === 'alcanzada') alcanzadas += 1;
       }
-    } catch { /* si un juego falla, se sigue con los demás */ }
+    } catch {}
   }
   boton.disabled = false;
   boton.textContent = 'Revisar precios ahora';
@@ -168,7 +165,7 @@ async function revisarAlertas() {
   mostrarToast(alcanzadas ? `¡${alcanzadas} juego(s) llegaron a tu precio!` : 'Ningún juego llegó aún a tu precio.');
 }
 
-/* ---------- Eventos ---------- */
+// Eventos
 function activarEventosOfertas() {
   $('#pestanasOfertas').addEventListener('click', (e) => {
     const pestana = e.target.closest('[data-lista]');

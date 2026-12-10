@@ -1,7 +1,4 @@
 'use strict';
-/* =========================================================
-   paginas/pokedex.js · Pokédex por generación y tipo
-   ========================================================= */
 
 const estadoPokedex = { generacion: 1, tipo: '', busqueda: '', lista: [], idsDelTipo: null };
 
@@ -44,7 +41,7 @@ async function filtrarPorTipo(tipo) {
   }
 }
 
-/** Aplica búsqueda por nombre o número y el filtro de tipo. */
+// Filtrar Pokémon
 function filtrarPokemon() {
   const texto = normalizarTexto(estadoPokedex.busqueda).replace(/^#/, '');
   return estadoPokedex.lista.filter((p) => {

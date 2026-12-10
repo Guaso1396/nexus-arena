@@ -1,13 +1,9 @@
 'use strict';
-/* =========================================================
-   paginas/perfil.js · Formulario de perfil de jugador
-   (crear, validar campo por campo, guardar, editar y eliminar)
-   ========================================================= */
 
 const NOMBRES_NIVEL = Object.freeze({ casual: 'Casual', intermedio: 'Intermedio', competitivo: 'Competitivo' });
 const NOMBRES_GENERO = Object.freeze({ accion: 'Acción', rpg: 'RPG', shooter: 'Shooter', moba: 'MOBA', estrategia: 'Estrategia', deportes: 'Deportes', terror: 'Terror' });
 
-/** Lee todos los campos del formulario en un objeto. */
+// Leer formulario
 function leerFormularioPerfil(form) {
   return {
     nombre: form.nombre.value,
@@ -35,7 +31,7 @@ function llenarFormularioPerfil(perfil) {
   $('#tituloFormPerfil').textContent = 'Editar perfil';
 }
 
-/** Valida solo el campo que el usuario acaba de tocar (al salir del campo). */
+// Validar campo
 function validarCampoPerfil(form, campo) {
   const caja = form.querySelector(`[data-campo="${campo}"]`);
   if (!caja) return;
@@ -84,7 +80,7 @@ function alEliminarPerfil() {
   mostrarToast('Perfil eliminado');
 }
 
-/** Vista previa con los datos guardados. */
+// Vista previa
 function pintarTarjetaJugador() {
   const tarjeta = $('#tarjetaJugador');
   const perfil = obtenerPerfil();
@@ -130,7 +126,7 @@ function activarEventosPerfil() {
   });
   form.bio.addEventListener('keydown', (e) => { if (e.key === ' ') e.preventDefault(); });
 
-  // Validación al salir de cada campo (blur) y al cambiar opciones
+  // Validar al salir del campo
   ['nombre', 'gamertag', 'correo', 'edad', 'bio'].forEach((campo) => {
     form[campo].addEventListener('blur', () => validarCampoPerfil(form, campo));
   });

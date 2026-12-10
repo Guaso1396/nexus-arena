@@ -1,7 +1,4 @@
 'use strict';
-/* =========================================================
-   paginas/valorant.js · Agentes con filtro por rol
-   ========================================================= */
 
 const estadoValorant = { rol: '', busqueda: '', agentes: [] };
 

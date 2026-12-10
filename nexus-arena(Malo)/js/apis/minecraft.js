@@ -1,17 +1,12 @@
 'use strict';
-/* =========================================================
-   apis/minecraft.js · Piezas visuales de Minecraft
-   Estado de servidores: https://api.mcsrvstat.us
-   Skins de jugadores: https://mc-heads.net (respaldo: crafthead.net)
-   ========================================================= */
 
-/** Servidores conocidos para probar rápido. */
+// Servidores de prueba
 const SERVIDORES_POPULARES = Object.freeze([
   { direccion: 'mc.hypixel.net', edicion: 'java' },
   { direccion: 'play.cubecraft.net', edicion: 'java' },
 ]);
 
-/** Tarjeta con el estado de un servidor. datos: respuesta de mcsrvstat.us */
+// Tarjeta de servidor
 function tarjetaServidor(datos, direccion, edicion) {
   const enLinea = Boolean(datos.online);
   const motd = (datos.motd?.clean || []).join('\n');
@@ -36,7 +31,7 @@ function tarjetaServidor(datos, direccion, edicion) {
   </article>`;
 }
 
-/** Vista de la skin de un jugador (cabeza + cuerpo). */
+// Skin del jugador
 function vistaSkin(usuario) {
   const imagenes = imagenesSkin(usuario);
   return `

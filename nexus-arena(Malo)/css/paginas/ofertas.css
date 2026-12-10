@@ -1,8 +1,4 @@
-/* =========================================================
-   paginas/ofertas.css · Estilos exclusivos de la página Ofertas
-   ========================================================= */
-
-/* Imagen del banner (opcional: si no existe queda el degradado) */
+/* Imagen del banner */
 .banner-ofertas .banner-bg {
   background-image: url('../../img/banner-ofertas.jpg'), radial-gradient(circle at 80% 20%, #0a7d8a, #102040 45%, var(--bg) 85%);
 }

@@ -1,8 +1,4 @@
-/* =========================================================
-   paginas/nintendo.css · Estilos exclusivos de la página Mario y Nintendo
-   ========================================================= */
-
-/* Imagen del banner (opcional: si no existe queda el degradado) */
+/* Imagen del banner */
 .banner-nintendo .banner-bg {
   background-image: url('../../img/banner-nintendo.jpg'), radial-gradient(circle at 80% 20%, #e60012, #3a0a14 45%, var(--bg) 85%);
 }

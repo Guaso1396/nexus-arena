@@ -1,22 +1,18 @@
 'use strict';
-/* =========================================================
-   core/utils.js · Funciones de ayuda generales
-   (selección del DOM, texto, formato, estados visuales)
-   ========================================================= */
 
-/* ---------- Selección del DOM ---------- */
+// Selección del DOM
 function $(selector, contexto = document) { return contexto.querySelector(selector); }
 function $$(selector, contexto = document) { return Array.from(contexto.querySelectorAll(selector)); }
 
-/* ---------- Texto ---------- */
-/** Escapa caracteres especiales para insertar texto seguro en HTML. */
+// Texto
+// Texto seguro
 function esc(valor) {
   return String(valor ?? '').replace(/[&<>"']/g, (c) => (
     { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
   ));
 }
 
-/** Quita etiquetas HTML de un texto (descripciones de las APIs). */
+// Quitar etiquetas HTML
 function quitarEtiquetas(html) {
   return String(html ?? '')
     .replace(/<br\s*\/?>/gi, ' ')
@@ -25,18 +21,18 @@ function quitarEtiquetas(html) {
     .trim();
 }
 
-/** Pone la primera letra en mayúscula. */
+// Primera letra mayúscula
 function capitalizar(texto) {
   const t = String(texto ?? '');
   return t.charAt(0).toUpperCase() + t.slice(1);
 }
 
-/** Pasa a minúsculas y quita tildes para comparar textos. */
+// Quitar tildes
 function normalizarTexto(texto) {
   return String(texto ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 }
 
-/** Ejecuta una función solo cuando el usuario deja de escribir. */
+// Esperar al escribir
 function retrasar(funcion, ms = 250) {
   let temporizador;
   return (...args) => {
@@ -45,7 +41,7 @@ function retrasar(funcion, ms = 250) {
   };
 }
 
-/** Convierte un objeto en parámetros de URL: {a:1,b:'x y'} → "a=1&b=x%20y". */
+// Parámetros de URL
 function construirQuery(parametros) {
   return Object.entries(parametros)
     .filter(([, v]) => v !== undefined && v !== null && v !== '')
@@ -53,10 +49,10 @@ function construirQuery(parametros) {
     .join('&');
 }
 
-/** Devuelve un elemento al azar de una lista. */
+// Elemento al azar
 function elegirAlAzar(lista) { return lista[Math.floor(Math.random() * lista.length)]; }
 
-/* ---------- Formatos ---------- */
+// Formatos
 const formatoUSD = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'USD', minimumFractionDigits: 2 });
 const formatoNumero = new Intl.NumberFormat('es-CO');
 
@@ -67,21 +63,21 @@ function formatearFecha(fecha) {
 }
 function rellenarNumero(numero, digitos = 4) { return String(numero).padStart(digitos, '0'); }
 
-/* ---------- Preferencias y rutas ---------- */
+// Preferencias y rutas
 const MOVIMIENTO_REDUCIDO = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Ruta a la carpeta principal ("./" en index.html, "../" dentro de paginas/). */
+// Ruta principal
 function rutaRaiz() { return document.body.dataset.root || './'; }
 function rutaDe(ruta) { return rutaRaiz() + ruta; }
 
-/* ---------- Piezas de HTML reutilizables ---------- */
-/** Etiqueta <img> con carga diferida y una imagen de respaldo opcional. */
+// Piezas de HTML reutilizables
+// Imagen
 function crearImagen(src, alt, { respaldo = '', clase = '' } = {}) {
   return `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async"` +
     `${respaldo ? ` data-fallback="${esc(respaldo)}"` : ''}${clase ? ` class="${clase}"` : ''}>`;
 }
 
-/** Pinta botones de filtro (chips). opciones: [{ valor, texto, color, icono }] */
+// Botones de filtro
 function pintarChips(contenedor, opciones, valorActivo = '') {
   contenedor.innerHTML = opciones.map((o) => `
     <button type="button" class="chip${o.valor === valorActivo ? ' active' : ''}" data-valor="${esc(o.valor)}"
@@ -90,7 +86,7 @@ function pintarChips(contenedor, opciones, valorActivo = '') {
     </button>`).join('');
 }
 
-/** Escucha los clics en los chips, marca el activo y avisa el valor elegido. */
+// Clic en filtros
 function alSeleccionarChip(contenedor, callback) {
   contenedor.addEventListener('click', (e) => {
     const chip = e.target.closest('.chip');
@@ -100,7 +96,7 @@ function alSeleccionarChip(contenedor, callback) {
   });
 }
 
-/* ---------- Estados visuales de un contenedor ---------- */
+// Estados visuales de un contenedor
 function mostrarCargando(contenedor, cantidad = 8) {
   contenedor.innerHTML = Array.from({ length: cantidad }, () => '<div class="skeleton" data-cy="cargando"></div>').join('');
 }
@@ -118,7 +114,7 @@ function mostrarVacio(contenedor, mensaje) {
   contenedor.innerHTML = `<div class="status-box" data-cy="estado-vacio"><strong>Sin resultados</strong>${esc(mensaje)}</div>`;
 }
 
-/** Notificación temporal en la parte inferior. tipo: 'ok' | 'warn' */
+// Notificación
 function mostrarToast(mensaje, tipo = 'ok') {
   const contenedor = $('#toastWrap');
   if (!contenedor) return;
@@ -134,7 +130,7 @@ function mostrarToast(mensaje, tipo = 'ok') {
   }, 2800);
 }
 
-/** Anima un número desde 0 hasta el valor objetivo. */
+// Contador animado
 function contarHasta(elemento, objetivo) {
   if (MOVIMIENTO_REDUCIDO) { elemento.textContent = formatearNumero(objetivo); return; }
   const inicio = performance.now();
@@ -147,7 +143,7 @@ function contarHasta(elemento, objetivo) {
   requestAnimationFrame(paso);
 }
 
-/** Muestra los errores de un formulario. errores: { campo: 'mensaje' } */
+// Mostrar errores
 function mostrarErroresFormulario(form, errores) {
   $$('[data-error]', form).forEach((el) => {
     const campo = el.dataset.error;
@@ -161,13 +157,13 @@ function mostrarErroresFormulario(form, errores) {
   });
 }
 
-/** Limpia los errores y estados de un formulario. */
+// Limpiar errores
 function limpiarErroresFormulario(form) {
   $$('[data-error]', form).forEach((el) => { el.textContent = ''; });
   $$('.field', form).forEach((f) => { f.classList.remove('invalid', 'valid'); delete f.dataset.tocado; });
 }
 
-/** Actualiza un contador de caracteres "12/200". */
+// Contador de caracteres
 function actualizarContador(campo, contador, maximo) {
   const largo = campo.value.length;
   contador.textContent = `${largo}/${maximo}`;

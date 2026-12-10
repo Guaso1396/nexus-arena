@@ -1,7 +1,4 @@
 'use strict';
-/* =========================================================
-   paginas/nintendo.js · Personajes de Nintendo por saga
-   ========================================================= */
 
 const AMIIBO_POR_PAGINA = 48;
 const SAGA_INICIAL = 'Super Mario';
@@ -22,7 +19,7 @@ async function cargarAmiibos() {
   }
 }
 
-/** Chips con las 12 sagas que tienen más personajes. */
+// Filtro de sagas
 function pintarSagas() {
   const conteo = new Map();
   estadoNintendo.amiibos.forEach((a) => conteo.set(a.gameSeries, (conteo.get(a.gameSeries) || 0) + 1));

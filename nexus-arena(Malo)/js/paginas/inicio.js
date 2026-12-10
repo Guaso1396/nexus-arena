@@ -1,7 +1,4 @@
 'use strict';
-/* =========================================================
-   paginas/inicio.js · Portada (index.html)
-   ========================================================= */
 
 const FRASES_PORTADA = [
   'Descubre a Mario y los personajes de Nintendo.',
@@ -11,7 +8,7 @@ const FRASES_PORTADA = [
   'Compara precios de juegos de PC en vivo.',
 ];
 
-/** Efecto de máquina de escribir con varias frases. */
+// Efecto de escritura
 function escribirFrases() {
   const elemento = $('#typewriter');
   if (!elemento) return;
@@ -31,7 +28,7 @@ function escribirFrases() {
   paso();
 }
 
-/** Saluda por el gamertag si hay perfil guardado. */
+// Saludo
 function mostrarSaludo() {
   const perfil = obtenerPerfil();
   $('#saludo').textContent = perfil ? `¡Hola, @${perfil.gamertag}! · 6 APIs conectadas` : 'Datos en vivo · 6 APIs conectadas';
@@ -43,7 +40,7 @@ function ponerEstadistica(nombre, valor) {
   if (el) contarHasta(el, valor);
 }
 
-/** Cada contador se llena por separado; si una API falla, su contador queda en "—". */
+// Contadores
 function cargarEstadisticas() {
   obtenerAmiibos().then((l) => ponerEstadistica('amiibo', l.length)).catch(() => {});
   contarPokemon().then((n) => ponerEstadistica('pokemon', n)).catch(() => {});

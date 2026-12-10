@@ -19,6 +19,7 @@
   "license": "ISC",
   "type": "module",
   "devDependencies": {
-    "cypress": "^16.5.1"
+    "cypress": "^16.5.1",
+    "jsdom": "^31.1.0"
   }
 }

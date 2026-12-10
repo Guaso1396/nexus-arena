@@ -1,13 +1,9 @@
-/* =========================================================
-   paginas/listas.css · Estilos exclusivos de la página Mis listas
-   ========================================================= */
-
-/* Imagen del banner (opcional: si no existe queda el degradado) */
+/* Imagen del banner */
 .banner-listas .banner-bg {
   background-image: url('../../img/banner-listas.jpg'), radial-gradient(circle at 80% 20%, #5b8a00, #1a2a10 45%, var(--bg) 85%);
 }
 
-/* Distribución: menú de listas a la izquierda, contenido a la derecha */
+/* Distribución */
 .lists-layout { display: grid; grid-template-columns: 290px 1fr; gap: 1.5rem; align-items: start; }
 .lists-side { position: sticky; top: calc(var(--header-h) + 1rem); display: grid; gap: 1.25rem; }
 .lists-side h3 { margin-bottom: 0.5rem; }

@@ -1,9 +1,4 @@
 'use strict';
-/* =========================================================
-   core/layout.js · Partes comunes de todas las páginas:
-   encabezado, menú, pie, fondo animado, pantalla de carga,
-   eventos globales y registro de páginas.
-   ========================================================= */
 
 const NAVEGACION = [
   { id: 'inicio', texto: 'Inicio', ruta: 'index.html' },
@@ -16,12 +11,12 @@ const NAVEGACION = [
   { id: 'listas', texto: 'Mis listas', ruta: 'paginas/listas.html', contador: true },
 ];
 
-/* ---------- Registro de páginas: cada js/paginas/*.js se registra aquí ---------- */
+// Registro de páginas
 const PAGINAS = {};
 function registrarPagina(nombre, funcionInicio) { PAGINAS[nombre] = funcionInicio; }
 function paginaActual() { return document.body.dataset.page || 'inicio'; }
 
-/* ---------- Encabezado ---------- */
+// Encabezado
 function crearEncabezado() {
   const actual = paginaActual();
   const enlaces = NAVEGACION.map((p) => `
@@ -52,7 +47,7 @@ function crearEncabezado() {
     </header>`);
 }
 
-/** Muestra "@gamertag" si hay perfil guardado, o "Crear perfil" si no. */
+// Botón de perfil
 function pintarChipPerfil() {
   const chip = $('#chipPerfil');
   if (!chip) return;
@@ -63,7 +58,7 @@ function pintarChipPerfil() {
   chip.setAttribute('aria-label', perfil ? `Mi perfil: ${perfil.gamertag}` : 'Crear perfil de jugador');
 }
 
-/* ---------- Pie de página ---------- */
+// Pie de página
 function crearPie() {
   const enlaces = NAVEGACION.filter((p) => p.id !== 'inicio')
     .map((p) => `<a href="${rutaDe(p.ruta)}">${p.texto}</a>`).join('');
@@ -92,7 +87,7 @@ function crearPie() {
     </footer>`);
 }
 
-/* ---------- Menú móvil ---------- */
+// Menú móvil
 function alternarMenu() {
   const abierto = $('#nav').classList.toggle('open');
   $('#hamburguesa').setAttribute('aria-expanded', String(abierto));
@@ -108,7 +103,7 @@ function activarEncabezadoAlHacerScroll() {
   marcar();
 }
 
-/* ---------- Animación de aparición ---------- */
+// Animación de aparición
 const observadorAparicion = 'IntersectionObserver' in window
   ? new IntersectionObserver((entradas) => {
     entradas.forEach((e) => {
@@ -124,7 +119,7 @@ function observarApariciones() {
   });
 }
 
-/* ---------- Pantalla de carga (solo existe en index.html) ---------- */
+// Pantalla de carga
 function ejecutarPantallaCarga() {
   const pantalla = $('#loader');
   if (!pantalla) return;
@@ -142,7 +137,7 @@ function ejecutarPantallaCarga() {
   avanzar();
 }
 
-/* ---------- Fondo de partículas ---------- */
+// Fondo de partículas
 function iniciarParticulas() {
   const lienzo = $('#particles');
   const ctx = lienzo && lienzo.getContext('2d');
@@ -200,7 +195,7 @@ function iniciarParticulas() {
   requestAnimationFrame(dibujar);
 }
 
-/* ---------- Código Konami (modo retro) ---------- */
+// Código Konami
 const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
 let posicionKonami = 0;
 function revisarKonami(tecla) {
@@ -214,7 +209,7 @@ function revisarKonami(tecla) {
   }
 }
 
-/* ---------- Imágenes que fallan ---------- */
+// Imágenes que fallan
 function manejarImagenesRotas() {
   document.addEventListener('error', (e) => {
     const img = e.target;
@@ -230,7 +225,7 @@ function manejarImagenesRotas() {
   }, true);
 }
 
-/* ---------- Eventos globales (delegación) ---------- */
+// Eventos globales
 function activarEventosGlobales() {
   document.addEventListener('click', (e) => {
     const t = e.target;
@@ -288,7 +283,7 @@ function activarEventosGlobales() {
   $('#btnSorpresa').addEventListener('click', sorprenderme);
 }
 
-/* ---------- Arranque del diseño común ---------- */
+// Arranque del diseño común
 function iniciarLayout() {
   crearEncabezado();
   crearPie();
