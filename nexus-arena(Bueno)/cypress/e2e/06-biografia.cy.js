@@ -15,9 +15,9 @@ describe("Biografía", () => {
   });
 
   it("NA-24 · Al llegar al límite de la biografía, no deja escribir más y avisa", () => {
-    cy.get("[data-cy=\"perfil-bio\"]").invoke("val", "GuasoJuega".repeat(21)).trigger("input");
-    cy.get("[data-cy=\"perfil-bio\"]").type("XYZ");
-    cy.get("[data-cy=\"perfil-bio\"]").invoke("val").should("have.length", 200);
+    const texto = "GuasoJuega".repeat(21);
+    cy.get("[data-cy=\"perfil-bio\"]").type(texto, { delay: 0 });
+    cy.get("[data-cy=\"perfil-bio\"]").should("have.value", texto.slice(0, 200));
     cy.get("[data-cy=\"error-bio\"]").should("have.text", "Llegaste al límite de 200 caracteres.");
   });
 });

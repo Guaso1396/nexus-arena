@@ -41,9 +41,9 @@ describe("Crear perfil", () => {
   it("NA-02 · Al dar clic en Guardar perfil con el formulario vacío, salen los 8 errores y no se guarda", () => {
     guardar(1);
     ["nombre", "gamertag", "correo", "edad", "plataforma", "generos", "nivel", "terminos"].forEach((c) => {
-      cy.get(`[data-cy="error-${c}"]`).invoke("text").should("not.be.empty");
+      cy.get(`[data-cy="error-${c}"]`).should("not.have.text", "");
     });
-    cy.get("[data-cy=\"toast\"]").last().should("contain", "Revisa 8 campo(s) del formulario");
+    cy.get("[data-cy=\"toast\"]").should("contain", "Revisa 8 campo(s) del formulario.");
     perfilGuardado().should("be.null");
   });
 

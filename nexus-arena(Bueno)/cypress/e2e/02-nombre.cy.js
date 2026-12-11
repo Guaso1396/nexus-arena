@@ -49,7 +49,7 @@ describe("Validar el nombre", () => {
   it("NA-08 · Al escribir una letra con dos comillas simples y guardar, lo rechaza", () => {
     llenarPerfil({ nombre: "K''" });
     guardar(2);
-    cy.get("[data-cy=\"error-nombre\"]").invoke("text").should("not.be.empty");
+    cy.get("[data-cy=\"error-nombre\"]").should("not.have.text", "");
     perfilGuardado().should("be.null");
   });
 
